@@ -212,7 +212,7 @@
     },
     {
       "q": "Which towns do you serve?",
-      "a": "{towns}, CT. If you are in a nearby town, choose Other on the request form and mention where you are."
+      "a": "{towns}, CT. If you are in a nearby town, type it in the request form."
     }
   ],
   "_faq_help": "FAQ page (/faq/) and the home FAQ block (first home_faq_count questions). Keep answers truthful; the rain answer needs Noah's confirmation.",

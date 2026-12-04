@@ -233,7 +233,6 @@ def form():
     if not S.get('form_endpoint'):
         return ''
     skills = ''.join(f'<option>{e(x)}</option>' for x in S['skill_levels'])
-    towns = ''.join(f'<option>{e(x)}</option>' for x in S['form_towns'])
     return f'''<form class="form" id="request-form" action="{e(S['form_endpoint'])}" method="POST" aria-labelledby="form-title">
 <h3 id="form-title">Lesson request</h3>
 <input type="hidden" name="_subject" value="{e(S['form_subject'])}">
@@ -242,7 +241,7 @@ def form():
 <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-contact">Phone or email</label><input id="f-contact" name="phone_or_email" type="text" autocomplete="email" inputmode="email" required aria-describedby="f-contact-hint"><span id="f-contact-hint" class="hint">Only used to reply about lessons.</span></div>
 <div class="field"><label for="f-skill">Skill level</label><select id="f-skill" name="skill_level" required><option value="">Choose one</option>{skills}</select></div>
-<div class="field"><label for="f-town">Town</label><select id="f-town" name="town" required><option value="">Choose one</option>{towns}</select></div>
+<div class="field"><label for="f-town">Your City/Town</label><input id="f-town" name="town" type="text" autocomplete="address-level2" required></div>
 </div>
 <div class="field"><label for="f-times">Preferred times <span class="hint">e.g. weekday afternoons, Saturday mornings</span></label><input id="f-times" name="preferred_times" type="text"></div>
 <fieldset class="field pkg"><legend>Lesson package <span class="hint">Optional</span></legend>
@@ -465,7 +464,7 @@ def towns_index():
 </div></section>
 <section class="area"><div class="wrap area-grid">
 <div class="sec-head"><p class="kicker">Lesson area</p><h2>{NUM_WORDS.get(len(TOWNS), len(TOWNS))} towns, one simple rate.</h2>
-<p class="body">Every lesson is {e(PRICE)} per {e(S['lesson_length'])}, 1-on-1, with flexible scheduling. Don\u2019t see your town? Choose Other on the request form.</p>
+<p class="body">Every lesson is {e(PRICE)} per {e(S['lesson_length'])}, 1-on-1, with flexible scheduling. Don\u2019t see your town? Type it in the request form.</p>
 <p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a></p></div>
 <div class="area-box">{art.area_svg(TOWNS)}</div>
 </div></section>

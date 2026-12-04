@@ -239,7 +239,7 @@ def form():
 <div class="honey" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <div class="grid2">
 <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="f-contact">Phone or email</label><input id="f-contact" name="phone_or_email" type="text" autocomplete="email" inputmode="email" required aria-describedby="f-contact-hint"><span id="f-contact-hint" class="hint">Only used to reply about lessons.</span></div>
+<div class="field"><label for="f-contact">Phone or email</label><input id="f-contact" name="phone_or_email" type="text" autocomplete="on" required aria-describedby="f-contact-hint"><span id="f-contact-hint" class="hint">Only used to reply about lessons.</span></div>
 <div class="field"><label for="f-skill">Skill level</label><select id="f-skill" name="skill_level" required><option value="">Choose one</option>{skills}</select></div>
 <div class="field"><label for="f-town">Your City/Town</label><input id="f-town" name="town" type="text" autocomplete="address-level2" required></div>
 </div>
@@ -259,7 +259,7 @@ def form():
 def hero_art():
     if S.get('hero_photo'):
         alt = S.get('hero_photo_alt') or f'{S["coach"]} playing tennis'
-        return (f'<figure class="hero-art photo"><img src="{u(S["hero_photo"])}" alt="{e(alt)}" width="1200" height="1400" '
+        return (f'<figure class="hero-art photo"><img src="{u(S["hero_photo"])}" alt="{e(alt)}" width="1062" height="1480" '
                 f'fetchpriority="high" decoding="async"></figure>')
     return (f'<figure class="hero-art">{art.court_svg("court")}'
             f'<figcaption class="art-tag"><span>1-on-1</span> Private lessons</figcaption></figure>')
@@ -295,7 +295,7 @@ def index():
 <ol class="steps">{steps}</ol>
 </div></section>
 <section class="light price-sec" id="pricing" aria-labelledby="price-title"><div class="wrap price-grid">
-<div class="sec-head reveal"><p class="kicker">Pricing</p><h2 id="price-title">One simple rate.</h2>
+<div class="sec-head reveal"><p class="kicker">Pricing</p><h2 id="price-title">Simple pricing.</h2>
 <p class="body">{e(S['price_intro'])}</p></div>
 <div class="price-card reveal">
 <p class="pc-tag">Private lesson</p>
@@ -463,7 +463,7 @@ def towns_index():
 <ul class="tgrid">{cards}</ul>
 </div></section>
 <section class="area"><div class="wrap area-grid">
-<div class="sec-head"><p class="kicker">Lesson area</p><h2>{NUM_WORDS.get(len(TOWNS), len(TOWNS))} towns, one simple rate.</h2>
+<div class="sec-head"><p class="kicker">Lesson area</p><h2>{NUM_WORDS.get(len(TOWNS), len(TOWNS))} towns, one hourly rate.</h2>
 <p class="body">Every lesson is {e(PRICE)} per {e(S['lesson_length'])}, 1-on-1, with flexible scheduling. Don\u2019t see your town? Type it in the request form.</p>
 <p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a></p></div>
 <div class="area-box">{art.area_svg(TOWNS)}</div>

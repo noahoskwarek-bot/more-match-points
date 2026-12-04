@@ -53,7 +53,7 @@
     "Waterbury is a great city to learn tennis in. According to the City of Waterbury's Bureau of Recreation, its parks and recreation centers include more than 40 tennis courts, with public courts at parks such as Chase Park and Bucks Hill Park. With that many courts around, it is easy to keep practicing between lessons.",
     "More Match Points brings 1-on-1 coaching to Greater Waterbury players of every level. Lucas is a PTR Certified tennis instructor with a Top 30 USTA ranking in Connecticut and multiple USTA tournament wins, so lessons can go from the basics of grip and footwork all the way to point construction and match play.",
     "Lessons take place at a local public court that is agreed when you book; no specific facility is promised in advance. Tennis lessons for kids and adults are both welcome. Tell us the player's age, skill level and preferred times on the request form, and Lucas will confirm a court and a time.",
-    "Each private lesson is {price} for one hour, with flexible scheduling and no packages to buy."
+    "Each private lesson is {price} for one hour, with flexible scheduling."
    ],
    "courts": [
     "Chase Park",
@@ -246,7 +246,7 @@
    "lon": -73.3835,
    "lat": 41.3026,
    "label": "start",
-   "lede": "Private tennis lessons for Redding, CT: a PTR Certified coach, a full hour 1-on-1, and one simple rate of {price}.",
+   "lede": "Private tennis lessons for Redding, CT: a PTR Certified coach, a full hour 1-on-1, and {price} per lesson.",
    "body": [
     "Joel Barlow High School, in Redding, plays in the Southwest Conference, where Lucas Oskwarek competed for Pomperaug High School from 2023 to 2025. Alongside high school tennis he has won multiple USTA tournaments and reached a top 30 USTA ranking in Connecticut, so he can help Redding juniors who want to start entering tournaments or move up in them.",
     "Most players simply want to enjoy the game more. Beginner tennis lessons cover the fundamentals step by step, from how to hold the racquet to keeping a rally going. More experienced players can bring a specific goal, such as a second serve they trust, a backhand that holds up against pace or better net play, and spend the hour on it.",

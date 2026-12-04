@@ -355,7 +355,7 @@ def reviews_section():
         return ('<!-- Testimonials: hidden until there is a real quote. To add one, put it in "reviews" in site.json '
                 '({"name": "J.M.", "text": "Their words, unedited.", "date": "YYYY-MM-DD"}, shared with permission), '
                 'then run python3 build.py. The section then appears here automatically. -->\n')
-    cards = ''.join(f'<figure class="rev reveal"><blockquote><p>{e(r["text"])}</p></blockquote>'
+    cards = ''.join(f'<figure class="rev reveal"><blockquote><p>\u201c{e(r["text"])}\u201d</p></blockquote>'
                     f'<figcaption>{e(r["name"])}{(" · " + e(r["date"])) if r.get("date") else ""}</figcaption></figure>' for r in revs)
     return f'''<section class="reviews" id="reviews" aria-labelledby="rev-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Reviews</p><h2 id="rev-title">From the court.</h2></div>

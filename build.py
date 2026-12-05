@@ -348,6 +348,24 @@ def faq_block():
 '''
 
 
+def review_blockquote(text):
+    """Wrap a review in a blockquote with curly quotes. Blank lines become separate <p> tags."""
+    paras = [p.strip() for p in text.split('\n\n') if p.strip()]
+    if not paras:
+        return '<blockquote></blockquote>'
+    if len(paras) == 1:
+        return f'<blockquote><p>\u201c{e(paras[0])}\u201d</p></blockquote>'
+    parts = []
+    for i, para in enumerate(paras):
+        if i == 0:
+            parts.append(f'<p>\u201c{e(para)}</p>')
+        elif i == len(paras) - 1:
+            parts.append(f'<p>{e(para)}\u201d</p>')
+        else:
+            parts.append(f'<p>{e(para)}</p>')
+    return f'<blockquote>{"".join(parts)}</blockquote>'
+
+
 def reviews_section():
     revs = [r for r in S.get('reviews', []) if r.get('text') and r.get('name')]
     if not revs:
@@ -355,8 +373,11 @@ def reviews_section():
         return ('<!-- Testimonials: hidden until there is a real quote. To add one, put it in "reviews" in site.json '
                 '({"name": "J.M.", "text": "Their words, unedited.", "date": "YYYY-MM-DD"}, shared with permission), '
                 'then run python3 build.py. The section then appears here automatically. -->\n')
-    cards = ''.join(f'<figure class="rev reveal"><blockquote><p>\u201c{e(r["text"])}\u201d</p></blockquote>'
-                    f'<figcaption>{e(r["name"])}{(" · " + e(r["date"])) if r.get("date") else ""}</figcaption></figure>' for r in revs)
+    cards = ''.join(
+        f'<figure class="rev reveal">{review_blockquote(r["text"])}'
+        f'<figcaption>{e(r["name"])}{(" · " + e(r["date"])) if r.get("date") else ""}</figcaption></figure>'
+        for r in revs
+    )
     return f'''<section class="reviews" id="reviews" aria-labelledby="rev-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Reviews</p><h2 id="rev-title">From the court.</h2></div>
 <div class="rev-grid">{cards}</div>

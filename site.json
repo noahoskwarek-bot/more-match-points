@@ -217,7 +217,7 @@
   ],
   "_faq_help": "FAQ page (/faq/) and the home FAQ block (first home_faq_count questions). Keep answers truthful; the rain answer needs Noah's confirmation.",
   "home_faq_count": 4,
-  "reviews": [{"name": "Adam", "text": "Lucas took my game to an entirely new level. His patient yet focused coaching style was exactly what I needed to improve quickly while actually enjoying the process more. More than anything, he helped me recognize potential in myself that I didn’t see before.", "date": "2026-12-04"}],
+  "reviews": [{"name": "Adam", "text": "Lucas took my game to an entirely new level. His patient yet focused coaching style was exactly what I needed to improve quickly while actually enjoying the process more. More than anything, he helped me recognize potential in myself that I didn’t see before.", "date": "2026-12-04"}, {"name": "Jay", "text": "Lucas was great to work with and is very knowledgeable. He worked with me on all aspects of my game at multiple paces, with a strong focus on form and technique. I will definitely recommend him and look forward to continuing to work with him. His prices are affordable as well.\n\nThanks, Coach Lucas!", "date": "2026-12-05"}],
   "_reviews_help": "Real reviews only, shared with permission. Each: {\"name\": \"J.D.\" or first name, \"text\": \"...\", \"date\": \"YYYY-MM-DD\"}. Empty = the section is not rendered at all. See README.",
   "area_line": "Greater Waterbury through Newtown, Monroe, Redding & Danbury, CT",
   "og_area": "Greater Waterbury to Danbury, CT",

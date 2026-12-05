@@ -181,7 +181,7 @@ def head(title, desc, path, noindex=False, ld_extra=(), og=None):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"><div class="wrap">
 <a class="brand" href="{u()}">{mark()}<span class="word">{e(S['name'])}</span></a>
-{nav()}
+{nav(path)}
 <a class="btn optic sm hdr-cta" href="{u()}#request">Request a lesson</a>
 </div></header>
 '''
@@ -198,13 +198,19 @@ def dropdown(key, label, href, links):
             f'<ul class="dd-menu dd-{key}" id="dd-{key}">{items}</ul></li>')
 
 
-def nav():
+def nav(path=''):
     locs = [(f'{x["name"]}, CT', town_url(x)) for x in TOWNS] + [('All locations', u('tennis-lessons/'))]
     about = [('About Lucas', u('about/')), ('FAQ', u('faq/'))]
+    revs = [r for r in S.get('reviews', []) if r.get('text') and r.get('name')]
+    tes = ''
+    if revs:
+        tes_href = '#testimonials' if path == '' else f'{u()}#testimonials'
+        tes = f'<li><a href="{tes_href}">Testimonials</a></li>'
     return (f'<button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" hidden>'
             f'<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
             f'<nav class="nav" id="site-nav" aria-label="Main"><ul class="nav-list">'
             f'<li><a href="{u()}#how">How it works</a></li><li><a href="{u()}#pricing">Pricing</a></li>'
+            f'{tes}'
             f'<li><a href="{u("mmp-program/")}">MMP Program</a></li>'
             f'{dropdown("loc", "Locations", u("tennis-lessons/"), locs)}{dropdown("about", "About", u("about/"), about)}'
             f'<li class="nav-cta"><a class="btn optic block" href="{u()}#request">Request a lesson {ARROW}</a></li>'
@@ -378,7 +384,7 @@ def reviews_section():
         f'<figcaption>{e(r["name"])}{(" · " + e(r["date"])) if r.get("date") else ""}</figcaption></figure>'
         for r in revs
     )
-    return f'''<section class="reviews" id="reviews" aria-labelledby="rev-title"><div class="wrap">
+    return f'''<section class="reviews" id="testimonials" aria-labelledby="rev-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Reviews</p><h2 id="rev-title">From the court.</h2></div>
 <div class="rev-grid">{cards}</div>
 </div></section>

@@ -383,3 +383,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .price-sec .plus-copy{margin-bottom:34px}
   .meaning-copy{padding-top:34px}
 }
+
+/* Keep the desktop nav on one line after adding Testimonials (980–1199 is tight). */
+@media (min-width:980px){
+  .brand,.nav,.nav-list>li,.hdr-cta{flex-shrink:0}
+  .nav-list>li>a,.dd-btn{white-space:nowrap}
+}
+@media (min-width:980px) and (max-width:1199px){
+  .top .wrap{gap:10px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .nav-list>li>a,.dd-btn{padding:0 6px;font-size:14px}
+  .top .brand{gap:8px}
+  .top .brand .word{font-size:20px;letter-spacing:.03em}
+  .top .brand .mark{width:26px;height:26px}
+  .hdr-cta.btn.sm{padding:0 14px;font-size:14px}
+}

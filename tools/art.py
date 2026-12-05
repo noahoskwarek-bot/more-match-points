@@ -116,8 +116,18 @@ def area_svg(towns, hub='Middlebury'):
         else:
             a, tx, ty = 'start', x + 16, y + 5
         big = ' hubdot' if t['name'] == hub else ''
+        parts = t['name'].split()
+        if len(parts) > 1:
+            if lab == 'middle-above':
+                lines = ''.join(f'<text x="{tx:.0f}" y="{ty - 16 + i * 16:.0f}" text-anchor="{a}">{part}</text>'
+                                for i, part in enumerate(parts))
+            else:
+                lines = ''.join(f'<text x="{tx:.0f}" y="{ty + i * 16:.0f}" text-anchor="{a}">{part}</text>'
+                                for i, part in enumerate(parts))
+        else:
+            lines = f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{a}">{t["name"]}</text>'
         dots += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{9 if big else 7}" class="dot{big}"/>'
                  f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{18 if big else 14}" class="halo"/>'
-                 f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{a}">{t["name"]}</text>')
+                 f'{lines}')
     return (f'<svg class="area-art" viewBox="0 0 480 360" aria-hidden="true" focusable="false">'
             f'<g class="grid">{rings}<path d="M0 {hy:.0f}H480M{hx:.0f} 0V360" class="axis"/></g>{spokes}{dots}</svg>')

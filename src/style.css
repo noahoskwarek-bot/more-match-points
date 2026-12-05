@@ -307,7 +307,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .nav-list>li{position:relative}
   .js .burger{display:none}
   .dd-menu{position:absolute;top:calc(100% + 12px);left:0;min-width:230px;padding:8px;background:var(--navy2);border:1px solid var(--hair-d);border-radius:16px;box-shadow:0 28px 60px -24px rgba(0,0,0,.8);z-index:30}
-  .dd-loc{left:50%;transform:translateX(-50%);width:460px;grid-template-columns:1fr 1fr;gap:0 6px}
+  .dd-loc{left:50%;transform:translateX(-50%);width:640px;max-width:calc(100vw - 32px);grid-template-columns:1fr 1fr 1fr;gap:0 6px;max-height:min(560px, calc(100vh - 88px));overflow-y:auto}
   .dd-loc li:last-child{grid-column:1/-1;border-top:1px solid var(--hair-d);margin-top:6px;padding-top:6px}
   .dd-about{left:auto;right:0}
   .hero{padding-top:40px}
@@ -397,3 +397,5 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .top .brand .mark{width:26px;height:26px}
   .hdr-cta.btn.sm{padding:0 14px;font-size:14px}
 }
+
+.area-note{margin:16px 0 0;color:var(--mut-d);font-size:1rem;max-width:36em}

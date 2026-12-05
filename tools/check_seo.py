@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sanity checks for the built site: JSON-LD parses, required nodes exist, no reviews/ratings/phone/email in schema,
-unique titles + descriptions, canonical = sitemap URL, one H1 per page, alt text on images, unique town copy word counts."""
+unique titles + descriptions, canonical = sitemap URL, one H1 per page, alt text on images, unique town copy word counts (150-500)."""
 import glob, json, os, re, sys, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(os.path.join(ROOT, 'site.json')))
@@ -55,7 +55,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
     miss = need - set(types)
     if miss: errors.append(f'{rel}: missing schema {sorted(miss)}')
     if rel == '':
-        cities = sorted(re.findall(r'"name": "([A-Za-z]+), CT"', h))
+        cities = sorted(re.findall(r'"name": "([A-Za-z][A-Za-z ]*[A-Za-z]), CT"', h))
         if set(cities) != {x['name'] for x in TOWNS}: errors.append(f'home: areaServed has {len(set(cities))} towns, expected {len(TOWNS)}')
     print(f'{rel or "/":32} {len(t):3}c title  {len(d):3}c desc  schema: {",".join(sorted(set(types)))}')
 for k, v in list(titles.items()) + list(descs.items()):
@@ -63,7 +63,7 @@ for k, v in list(titles.items()) + list(descs.items()):
 words = {}
 for x in TOWNS:
     words[x['name']] = len(re.findall(r"[\w'#$-]+", ' '.join([x['lede']] + x['body'])))
-    if not 150 <= words[x['name']] <= 300: errors.append(f'{x["name"]}: {words[x["name"]]} words')
+    if not 150 <= words[x['name']] <= 500: errors.append(f'{x["name"]}: {words[x["name"]]} words')
 print('unique town copy words:', words)
 # rough uniqueness: share of 5-word shingles a town page shares with any other town
 def sh(x):

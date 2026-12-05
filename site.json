@@ -6,14 +6,14 @@
   "base_url": "https://morematchpoints.com",
   "_base_help": "Full site address with no trailing slash (custom domain morematchpoints.com, set in the repo's Pages settings; build.py writes the CNAME file from this).",
   "title": "More Match Points | Tennis Lessons, Waterbury to Danbury, CT",
-  "description": "More Match Points: 1-on-1 private tennis lessons with PTR Certified instructor Lucas Oskwarek. {price} per 1-hour lesson, flexible scheduling, all skill levels. Serving Greater Waterbury through Newtown, Monroe, Redding and Danbury, CT.",
+  "description": "More Match Points: 1-on-1 private tennis lessons with PTR Certified instructor Lucas Oskwarek. {price} per 1-hour lesson, flexible scheduling, all skill levels. Serving Cheshire and Wolcott through Greater Waterbury to Bethel, Brookfield and Danbury, CT.",
   "header_top": "PTR Certified",
   "header_bottom": "Tennis Instruction",
   "tagline": "Take your game to the next level.",
   "kicker": "1-on-1 private lessons",
   "intro": "Looking to take your game to the next level? Get a fresh perspective on your technique.",
   "price": 45,
-  "meta_description": "Private tennis lessons with PTR Certified coach Lucas Oskwarek, {price}/hr, all levels. Middlebury, Southbury, Waterbury, Woodbury, Cheshire, Newtown, Danbury & more.",
+  "meta_description": "Private tennis lessons with PTR Certified coach Lucas Oskwarek, {price}/hr, all levels. Cheshire, Waterbury, Newtown, Bethel, Danbury & more.",
   "_price_help": "THE lesson price, in whole US dollars: the only place it is set. Any text in site.json or towns.json can say {price} and the build fills in e.g. $45 (hero, price cards, schema Offer, meta descriptions, FAQ, town pages). After changing it run python3 tools/make_brand.py (share images) and rebuild.",
   "lesson_length": "1-hour lesson",
   "offer_notes": [
@@ -65,12 +65,11 @@
   ],
   "_experience_help": "Experience cards (flyer + resume wording). tag = small label, leave \"when\" empty to hide the date.",
   "areas": [
-    "Middlebury",
-    "Southbury",
+    "Cheshire",
+    "Wolcott",
     "Greater Waterbury",
-    "Newtown",
-    "Monroe",
-    "Redding",
+    "Bethel",
+    "Brookfield",
     "Danbury"
   ],
   "state": "CT",
@@ -87,7 +86,13 @@
     "Newtown",
     "Monroe",
     "Redding",
-    "Danbury"
+    "Danbury",
+    "Bethel",
+    "Brookfield",
+    "Wolcott",
+    "Beacon Falls",
+    "Bethlehem",
+    "Roxbury"
   ],
   "_area_help": "area_line = the service-area line in the hero and footer; og_area = the shorter line on the share images. areas = short list (kept for reference). area_cities = every town in the search listing (areaServed); town pages, the Locations menu and the map come from towns.json. Use {towns} in text to list every town.",
   "form_endpoint": "https://formspree.io/f/xpppabwz",
@@ -114,6 +119,12 @@
     "Monroe",
     "Redding",
     "Danbury",
+    "Bethel",
+    "Brookfield",
+    "Wolcott",
+    "Beacon Falls",
+    "Bethlehem",
+    "Roxbury",
     "Other"
   ],
   "book_title": "Book your lesson",
@@ -180,7 +191,8 @@
   "xp_intro": "From beginner tennis lessons to high school and USTA match prep, this is the experience behind every lesson.",
   "price_intro": "Single lessons are {price} for a full hour, 1-on-1 with Lucas, for kids, teens and adults. Want a structured series? See the MMP Program below.",
   "area_title": "Where I teach",
-  "area_intro": "Private tennis lessons from Middlebury, Southbury and Greater Waterbury through Newtown, Monroe, Redding and Danbury. Lessons are at a court arranged with you when you book. Pick your town for local details.",
+  "area_intro": "Private tennis lessons from Cheshire and Wolcott through Greater Waterbury to Bethel, Brookfield and Danbury. Lessons are at a court arranged with you when you book. Pick your town for local details.",
+  "town_missing_note": "Don't see your town? Lucas likely still comes to you. Just type it in the form.",
   "faq": [
     {
       "q": "How long is a lesson, and how much does it cost?",
@@ -200,7 +212,7 @@
     },
     {
       "q": "Where do lessons take place?",
-      "a": "Lessons are held at a local tennis court in the service area, which runs from Middlebury, Southbury and Greater Waterbury through Newtown, Monroe, Redding and Danbury. Some towns only allow lessons run by their own parks department on town courts, so the exact court is confirmed with you when your lesson is booked."
+      "a": "Lessons are held at a local tennis court in the service area, which runs from Cheshire and Wolcott through Greater Waterbury to Bethel, Brookfield and Danbury. Some towns only allow lessons run by their own parks department on town courts, so the exact court is confirmed with you when your lesson is booked."
     },
     {
       "q": "What happens if it rains?",
@@ -219,8 +231,8 @@
   "home_faq_count": 4,
   "reviews": [{"name": "Adam", "text": "Lucas took my game to an entirely new level. His patient yet focused coaching style was exactly what I needed to improve quickly while actually enjoying the process more. More than anything, he helped me recognize potential in myself that I didn’t see before.", "date": "2026-12-04"}, {"name": "Jay", "text": "Lucas was great to work with and is very knowledgeable. He worked with me on all aspects of my game at multiple paces, with a strong focus on form and technique. I will definitely recommend him and look forward to continuing to work with him. His prices are affordable as well.\n\nThanks, Coach Lucas!", "date": "2026-12-05"}],
   "_reviews_help": "Real reviews only, shared with permission. Each: {\"name\": \"J.D.\" or first name, \"text\": \"...\", \"date\": \"YYYY-MM-DD\"}. Empty = the section is not rendered at all. See README.",
-  "area_line": "Greater Waterbury through Newtown, Monroe, Redding & Danbury, CT",
-  "og_area": "Greater Waterbury to Danbury, CT",
+  "area_line": "Cheshire and Wolcott to Bethel, Brookfield and Danbury, CT",
+  "og_area": "Cheshire to Danbury, CT",
   "about_intro": "Lucas Oskwarek is a PTR Certified tennis instructor and a former varsity player at Pomperaug High School in Southbury, CT. Here is the experience behind every lesson.",
   "meaning_title": "What More Match Points means",
   "meaning_heading": "WIN ONE POINT AT A TIME.",

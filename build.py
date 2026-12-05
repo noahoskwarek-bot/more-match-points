@@ -4,7 +4,7 @@
 Edit site.json (or src/style.css, src/site.js, tools/art.py), then:
     python3 build.py            # write all generated files
     python3 build.py --check    # exit 1 if anything is out of date (run before committing)
-BUILD_DATE=YYYY-MM-DD pins the sitemap date (default: today). See README.md.
+Sitemap lastmod is per page: existing URLs stay 2026-10-24, and a town may set its own lastmod in towns.json. BUILD_DATE (default: today) is used for the footer year. See README.md.
 """
 import datetime, html, json, os, sys
 from urllib.parse import urlparse
@@ -247,7 +247,7 @@ def form():
 <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-contact">Phone or email</label><input id="f-contact" name="phone_or_email" type="text" autocomplete="email" required aria-describedby="f-contact-hint"><span id="f-contact-hint" class="hint">Only used to reply about lessons.</span></div>
 <div class="field"><label for="f-skill">Skill level</label><select id="f-skill" name="skill_level" required><option value="">Choose one</option>{skills}</select></div>
-<div class="field"><label for="f-town">Your City/Town</label><input id="f-town" name="town" type="text" autocomplete="address-level2" required></div>
+<div class="field"><label for="f-town">Your City/Town</label><input id="f-town" name="town" type="text" autocomplete="address-level2" required aria-describedby="f-town-hint"><span id="f-town-hint" class="hint">{e(S["town_missing_note"])}</span></div>
 </div>
 <div class="field"><label for="f-times">Preferred times <span class="hint">e.g. weekday afternoons, Saturday mornings</span></label><input id="f-times" name="preferred_times" type="text"></div>
 <fieldset class="field pkg"><legend>Lesson package <span class="hint">Optional</span></legend>
@@ -314,6 +314,7 @@ def index():
 {program_teaser()}<section class="area" id="area" aria-labelledby="area-title"><div class="wrap area-grid">
 <div class="sec-head reveal"><p class="kicker">Lesson area</p><h2 id="area-title">{e(S['area_title'])}</h2>
 <p class="body">{e(S['area_intro'])}</p>{towns}
+<p class="area-note">{e(S['town_missing_note'])}</p>
 <p class="more"><a class="text-link" href="{u('tennis-lessons/')}">All locations {ARROW}</a></p></div>
 <div class="area-box reveal">{art.area_svg(TOWNS)}</div>
 </div></section>
@@ -473,8 +474,8 @@ def town_page(x):
 def towns_index():
     path = 'tennis-lessons/'
     title = f'Tennis Lessons by Town in Connecticut | {S["name"]}'
-    desc = (f'Private tennis lessons with a PTR Certified coach in {len(TOWNS)} Connecticut towns, from Greater Waterbury '
-            f'to Newtown, Monroe, Redding and Danbury. {PRICE} per hour.')
+    desc = (f'Private tennis lessons with a PTR Certified coach in {len(TOWNS)} Connecticut towns, from Cheshire and Wolcott '
+            f'to Bethel, Brookfield and Danbury. {PRICE} per hour.')
     items = [('Home', ''), ('Tennis lessons', path)]
     cards = ''.join(f'<li class="tcard reveal"><a href="{town_url(x)}"><span class="tn">{e(x["name"])}, CT</span>'
                     f'<span class="ts">{e(x["lede"])}</span><span class="tg">Tennis lessons in {e(x["name"])} {ARROW}</span></a></li>'
@@ -482,7 +483,7 @@ def towns_index():
     lst = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f'{x["name"]}, CT',
                                                      'url': BASE_URL + town_url(x)} for i, x in enumerate(TOWNS)]}
     h1 = '<span class="ln">Tennis lessons</span> <span class="ln hi">by town.</span>'
-    lede = ('Private 1-on-1 tennis lessons from Middlebury, Southbury and Greater Waterbury through Newtown, Monroe, Redding '
+    lede = ('Private 1-on-1 tennis lessons from Cheshire and Wolcott through Greater Waterbury to Bethel, Brookfield '
             'and Danbury, Connecticut. Your lesson court is arranged with you when you book.')
     body = f'''<main id="main">
 {page_hero('Where I teach', h1, lede, items)}
@@ -500,7 +501,7 @@ def towns_index():
     return head(title, desc, path, ld_extra=[crumbs(items), lst]) + body + foot()
 
 
-NUM_WORDS = {9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen'}
+NUM_WORDS = {9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen', 19: 'Nineteen'}
 
 
 def stat_items(reveal=True):
@@ -660,12 +661,27 @@ def program_page():
     return head(title, desc, path, ld_extra=[crumbs(items), svc]) + body + foot()
 
 
+SITEMAP_DEFAULT_LASTMOD = '2026-10-24'
+
+
 def sitemap_paths():
     return [''] + ['tennis-lessons/'] + [f'tennis-lessons/{x["slug"]}/' for x in TOWNS] + ['mmp-program/', 'about/', 'faq/']
 
 
+def lastmod_for(path):
+    """Existing pages stay on 2026-10-24. New town pages may set lastmod in towns.json."""
+    if path.startswith('tennis-lessons/') and path != 'tennis-lessons/':
+        slug = path.split('/')[1]
+        for x in TOWNS:
+            if x['slug'] == slug:
+                return x.get('lastmod') or SITEMAP_DEFAULT_LASTMOD
+    return SITEMAP_DEFAULT_LASTMOD
+
+
 def sitemap():
-    urls = ''.join(f'<url><loc>{BASE_URL}/{p}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n' for p in sitemap_paths())
+    urls = ''.join(
+        f'<url><loc>{BASE_URL}/{p}</loc><lastmod>{lastmod_for(p)}</lastmod></url>\n' for p in sitemap_paths()
+    )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + urls + '</urlset>\n')
 

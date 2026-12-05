@@ -24,6 +24,7 @@ def read(p):
 
 S = json.loads(read('site.json'))
 TOWNS = json.loads(read('towns.json'))['towns']
+TOWNS = sorted(TOWNS, key=lambda x: x['name'].casefold())
 PRICE = f'${S["price"]}'
 PROG, PLUS = S['program'], S['program_plus']
 MMP_PRICE = f'${PROG["price"]}'
@@ -103,7 +104,7 @@ def base_graph():
         'image': BASE_URL + '/images/og-image.png',
         'logo': BASE_URL + '/icon-512.png',
         'priceRange': f'{PRICE} per {S["lesson_length"]}',
-        'areaServed': [city(c) for c in S['area_cities']],
+        'areaServed': [city(c) for c in sorted(S['area_cities'], key=str.casefold)],
         'address': {'@type': 'PostalAddress', 'addressLocality': S['area_cities'][0], 'addressRegion': S['state'], 'addressCountry': 'US'},
         'founder': {'@type': 'Person', '@id': PERSON_ID, 'name': S['coach'], 'url': BASE_URL + '/about/'},
         'employee': {'@id': PERSON_ID},
@@ -193,9 +194,13 @@ CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="fals
 def dropdown(key, label, href, links):
     """Disclosure menu. Without JS the label is a plain link to href; site.js swaps in the button."""
     items = ''.join(f'<li><a href="{h}">{e(n)}</a></li>' for n, h in links)
+    style = ''
+    if key == 'loc':
+        n = sum(1 for name, _ in links if name != 'All locations')
+        style = f' style="--loc-rows-2:{(n + 1) // 2};--loc-rows-3:{(n + 2) // 3}"'
     return (f'<li class="dd" data-dd="{key}"><a class="dd-link" href="{href}">{e(label)}</a>'
             f'<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-{key}" hidden>{e(label)}{CHEV}</button>'
-            f'<ul class="dd-menu dd-{key}" id="dd-{key}">{items}</ul></li>')
+            f'<ul class="dd-menu dd-{key}" id="dd-{key}"{style}>{items}</ul></li>')
 
 
 def nav(path=''):

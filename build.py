@@ -711,7 +711,7 @@ def outputs():
         '404.html': simple(f'Page not found | {S["name"]}', S['description'], '404.html', 'Out of bounds.',
                            'That page doesn’t exist. Lessons, pricing and the request form are on the home page.',
                            f'<a class="btn optic" href="{u()}">Go to the home page {ARROW}</a><a class="btn line" href="{u()}#request">Request a lesson</a>'),
-        'robots.txt': f'User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n',
+        'robots.txt': f'User-agent: *\nAllow: /\nDisallow: /r/\n\nSitemap: {BASE_URL}/sitemap.xml\n',
         'sitemap.xml': sitemap(),
         'tennis-lessons/index.html': towns_index(),
         'faq/index.html': faq_page(),

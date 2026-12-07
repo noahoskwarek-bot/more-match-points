@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Luc&#x27;s Career Growth Report</title>
+<style>@page {
+  size: letter;
+  margin: 0.48in 0.55in 0.62in 0.55in;
+  @bottom-left {
+    content: "Luc's Career Growth Report  ·  Week of Nov 30 - Dec 6, 2026";
+    font-family: "Inter", "DM Sans", "Liberation Sans", sans-serif;
+    font-size: 8pt;
+    color: #78716c;
+    letter-spacing: 0.01em;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Inter", "DM Sans", "Liberation Sans", sans-serif;
+    font-size: 8pt;
+    color: #78716c;
+  }
+}
+
+:root {
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e4e0d8;
+  --paper: #f7f4ee;
+  --navy: #14352f;
+  --green: #1d6a4a;
+  --green-soft: #e7f3ec;
+  --gold: #8a6d32;
+  --warn: #8a5a10;
+  --warn-bg: #faf1dc;
+  --bar: #2a7a58;
+  --bar-em: #14352f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Inter", "DM Sans", "Liberation Sans", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3 {
+  font-family: "Newsreader", "Libre Baskerville", "Liberation Serif", serif;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.header {
+  border-bottom: 3px solid var(--green);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.kicker {
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 4px;
+}
+h1 {
+  font-size: 22pt;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+.meta {
+  font-size: 9pt;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.summary {
+  font-family: "Newsreader", "Libre Baskerville", serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: var(--navy);
+  margin: 0;
+}
+.toc {
+  display: block;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 7.2pt;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.toc li { display: inline; }
+.toc li + li::before {
+  content: "  ·  ";
+  margin: 0;
+  color: #a8a29e;
+}
+
+section.block {
+  margin: 0 0 16px;
+  break-inside: avoid;
+}
+section.block.allow-break {
+  break-inside: auto;
+}
+h2 {
+  font-size: 13.5pt;
+  margin: 0 0 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.section-head {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.caption {
+  font-size: 8pt;
+  color: var(--muted);
+  font-style: italic;
+  margin: 0 0 8px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+ol.priorities {
+  margin: 6px 0 0;
+  padding: 0;
+  counter-reset: pri;
+  list-style: none;
+}
+ol.priorities li {
+  counter-increment: pri;
+  position: relative;
+  padding: 6px 0 6px 36px;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+ol.priorities li:last-child { border-bottom: 0; }
+ol.priorities li::before {
+  content: counter(pri);
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 9pt;
+  font-weight: 650;
+  text-align: center;
+  line-height: 22px;
+}
+
+.metrics {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+.metric {
+  flex: 1;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: 4px;
+  padding: 7px 9px 8px;
+  min-width: 0;
+}
+.metric .value {
+  font-family: "Newsreader", "Libre Baskerville", serif;
+  font-size: 20pt;
+  font-weight: 650;
+  color: var(--navy);
+  line-height: 1;
+  margin: 0 0 3px;
+}
+.metric .label {
+  font-size: 7.4pt;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+.metric .detail {
+  font-size: 7.15pt;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.callout {
+  background: var(--green-soft);
+  border-left: 4px solid var(--green);
+  padding: 8px 12px;
+  margin: 0 0 10px;
+  border-radius: 0 4px 4px 0;
+  break-inside: avoid;
+}
+.callout .lead {
+  font-weight: 650;
+  color: var(--green);
+  font-size: 9.5pt;
+  margin: 0 0 2px;
+}
+.callout p { margin: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+  line-height: 1.35;
+  margin: 6px 0 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+thead th {
+  text-align: left;
+  font-size: 7pt;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--navy);
+  padding: 5px 7px;
+}
+thead th.num, td.num { text-align: right; }
+tbody td {
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+tbody tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #faf8f4; }
+td.tone-warning {
+  color: var(--warn);
+  font-weight: 600;
+  background: var(--warn-bg) !important;
+}
+td.tone-success {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 6.6pt;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 10px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.chip.success { background: var(--green-soft); color: var(--green); }
+.chip.warm { background: #e8eef6; color: #1e4a73; }
+.chip.wait { background: var(--warn-bg); color: var(--warn); }
+.chip.none { background: #eeeae4; color: #57534e; }
+
+table.clubs {
+  font-size: 7.6pt;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+table.clubs thead { display: table-header-group; }
+table.clubs tr { break-inside: avoid; page-break-inside: avoid; }
+table.clubs col.c-club { width: 21%; }
+table.clubs col.c-state { width: 6%; }
+table.clubs col.c-contact { width: 17%; }
+table.clubs col.c-stage { width: 13%; }
+table.clubs col.c-last { width: 13%; }
+table.clubs thead th { padding: 4px 6px; }
+table.clubs td { padding: 3.5px 6px; }
+table.clubs td:nth-child(1) { font-weight: 600; }
+table.clubs td:nth-child(6) { white-space: nowrap; }
+
+table.ideas td:nth-child(1) { width: 28%; font-weight: 600; }
+table.ideas td:nth-child(3) { width: 28%; }
+
+p.note {
+  font-size: 8pt;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+p.lead-in {
+  margin: 2px 0 4px;
+  font-weight: 600;
+  font-size: 8.5pt;
+  color: var(--navy);
+}
+
+.chart-wrap {
+  margin: 2px 0 8px;
+  break-inside: avoid;
+}
+svg.chart { display: block; }
+.chart-label {
+  font-family: "Inter", "DM Sans", sans-serif;
+  font-size: 10px;
+  fill: #44403c;
+}
+.chart-label.vcenter { text-anchor: middle; }
+.chart-val {
+  font-family: "Inter", "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 650;
+  fill: var(--navy);
+}
+.chart-val.vcenter { text-anchor: middle; }
+.bar { fill: var(--bar); }
+.bar-em { fill: var(--bar-em); }
+.bar-zero { fill: #d6d3d1; }
+.chart-axis { stroke: #d6d3d1; stroke-width: 1; }
+
+.opp {
+  break-inside: avoid;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px 8px 12px;
+  margin: 0 0 7px;
+  border-left: 4px solid var(--green);
+  background: #fff;
+}
+.opp.context { border-left-color: #7d7468; }
+.opp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 3px;
+}
+.opp h3 {
+  font-family: "Inter", "DM Sans", sans-serif;
+  font-size: 9.4pt;
+  font-weight: 650;
+  flex: 1;
+}
+.pill {
+  flex: none;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--green);
+  color: #fff;
+  padding: 1px 7px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+.pill.context { background: #7d7468; }
+.opp .detail { margin: 0; font-size: 8.4pt; }
+.opp .url {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 7.2pt;
+  color: #1e4a73;
+  word-break: break-all;
+}
+
+ul.checks {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+ul.checks li {
+  padding: 3px 0 3px 22px;
+  position: relative;
+  break-inside: avoid;
+  font-size: 8.6pt;
+}
+ul.checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: var(--green);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 15px;
+}
+ul.checks .meta {
+  color: var(--muted);
+  font-size: 8pt;
+}
+.region-note {
+  font-size: 8pt;
+  color: var(--muted);
+  margin: 0 0 6px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+</style>
+</head><body>
+<header class="header">
+<p class="kicker">Weekly briefing</p>
+<h1>Luc&#x27;s Career Growth Report</h1>
+<p class="meta">Week of Nov 30 - Dec 6, 2026 · updated Mon Dec 7</p>
+<p class="summary">Happy clients want more lessons, and the only thing in the way is court permission at Oak Lane.</p>
+<ul class="toc"><li>Top priorities</li><li>Clients</li><li>Club summary</li><li>Website stats</li><li>Career ideas</li><li>New opportunities</li><li>All 16 clubs</li></ul>
+</header>
+<section class="block"><div class="section-head"><h2>Top priorities this week</h2></div>
+<ol class="priorities">
+<li>Get Oak Lane court permission for private lessons. Ask your boss this week: it is the one thing blocking Anu&#x27;s daughter&#x27;s and Preston&#x27;s next lessons.</li>
+<li>As soon as you have a court, book Anu&#x27;s daughter and Preston for their next lessons and offer each the MMP Program (4 lessons for $165). Both families want more, so this is the fastest income.</li>
+<li>Answer the Mount Pleasant full-time offer ($35/hr) from Chris Waters. Weigh it against Oak Lane and MMP in CT; the posted Town of Mount Pleasant role lists USPTA as preferred and includes clinics and camps.</li>
+<li>Set up a Google Business Profile for More Match Points and ask Anu, Preston&#x27;s family and Jay for a review. Reviews drive local lesson requests and this is a quick win.</li>
+<li>Look at spring 2027 high school coaching spots near home: Amity Regional (Woodbridge, same town as Oak Lane) assistant girls coach and Cheshire HS girls head coach. Season starts in March, so hiring happens this winter.</li>
+</ol></section>
+<section class="block allow-break"><div class="section-head"><h2>Clients</h2></div>
+<div class="metrics">
+<div class="metric"><div class="value">3</div><div class="label">Clients</div><div class="detail">Baseline Dec 7 per Noah</div></div>
+<div class="metric"><div class="value">3</div><div class="label">Lessons so far</div><div class="detail">1 each</div></div>
+<div class="metric"><div class="value">1</div><div class="label">New real inquiries this week</div><div class="detail">Anu Rahim, Dec 4 (tests skipped)</div></div>
+</div>
+<table><thead><tr><th class="">Client</th><th class="num">Lessons so far</th><th class="">Latest lesson</th><th class="">Next lesson</th><th class="">Notes</th></tr></thead><tbody><tr><td class="">Anu Rahim&#x27;s daughter (15)</td><td class="num">1</td><td class="">Dec 5, Pomperaug HS courts</td><td class=" tone-warning">Waiting on Oak Lane court permission</td><td class="">Beginner. Anu was very happy and wants another lesson soon. Pitch the MMP Program; ask for a review.</td></tr><tr><td class="">Preston (15, Pomperaug HS; parent Stephanie)</td><td class="num">1</td><td class="">Unknown</td><td class=" tone-warning">Waiting on Oak Lane court permission</td><td class="">Family wants to schedule another. Pitch the MMP Program; ask for a review.</td></tr><tr><td class="">Jay Irvine</td><td class="num">1</td><td class="">Unknown</td><td class="">Unknown</td><td class="">No other details on file.</td></tr></tbody></table>
+<p class="note">Lessons are counted only when confirmed in email or by Noah. Contact details are kept in Noah&#x27;s vault, not on this page.</p>
+</section>
+<section class="block"><div class="section-head"><h2>Club outreach summary</h2></div>
+<div class="callout"><div class="lead">Two offers in hand</div><p>Mount Pleasant Tennis Complex (SC): full-time at $35/hr, decision pending. Oak Lane (Woodbridge, CT): probationary job, accepted Dec 2. Middlebury Racquet Club also has Luc as a backup for all its pros.</p></div>
+<div class="metrics">
+<div class="metric"><div class="value">2</div><div class="label">Offers</div><div class="detail">Mount Pleasant, Oak Lane</div></div>
+<div class="metric"><div class="value">1</div><div class="label">Backup role</div><div class="detail">Middlebury Racquet Club</div></div>
+<div class="metric"><div class="value">5</div><div class="label">Warm leads</div><div class="detail">Replied or referred</div></div>
+<div class="metric"><div class="value">6</div><div class="label">Waiting</div><div class="detail">No reply yet</div></div>
+<div class="metric"><div class="value">2</div><div class="label">No openings</div><div class="detail">Resume on file</div></div>
+</div>
+<div class="chart-wrap"><svg class="chart" viewBox="0 0 720 148" width="100%" height="148" role="img" aria-label="Bar chart">
+<text x="0" y="20" class="chart-label">Offers</text><rect class="bar-em" x="130" y="8" width="181" height="16" rx="3"/><text x="319" y="20" class="chart-val">2</text>
+<text x="0" y="48" class="chart-label">Backup role</text><rect class="bar" x="130" y="36" width="90" height="16" rx="3"/><text x="228" y="48" class="chart-val">1</text>
+<text x="0" y="76" class="chart-label">Warm leads</text><rect class="bar" x="130" y="64" width="452" height="16" rx="3"/><text x="590" y="76" class="chart-val">5</text>
+<text x="0" y="104" class="chart-label">Waiting</text><rect class="bar" x="130" y="92" width="542" height="16" rx="3"/><text x="680" y="104" class="chart-val">6</text>
+<text x="0" y="132" class="chart-label">No openings</text><rect class="bar" x="130" y="120" width="181" height="16" rx="3"/><text x="319" y="132" class="chart-val">2</text>
+</svg></div>
+<p class="note">Zoho inbox checked Dec 7: no new club replies since Nov 17. The last outreach was the three CT follow-ups sent Dec 2. Full table at the bottom.</p>
+</section>
+<section class="block allow-break"><div class="section-head"><h2>Website stats: morematchpoints.com</h2></div>
+<div class="metrics">
+<div class="metric"><div class="value">43</div><div class="label">Pageviews this week</div><div class="detail">+6 vs 37 last week</div></div>
+<div class="metric"><div class="value">3</div><div class="label">Lesson-request events</div><div class="detail">/thanks/, all single-lesson; 1 was a real inquiry</div></div>
+<div class="metric"><div class="value">3</div><div class="label">Google clicks (7 days)</div><div class="detail">25 impressions, avg position 21.8</div></div>
+<div class="metric"><div class="value">18</div><div class="label">Pages indexed</div><div class="detail">8 not indexed (Search Console)</div></div>
+</div>
+<p class="lead-in">Pageviews by week (GoatCounter)</p>
+<div class="chart-wrap"><svg class="chart" viewBox="0 0 720 64" width="100%" height="64" role="img" aria-label="Bar chart">
+<text x="0" y="20" class="chart-label">Nov 23-29</text><rect class="bar" x="130" y="8" width="466" height="16" rx="3"/><text x="604" y="20" class="chart-val">37</text>
+<text x="0" y="48" class="chart-label">Nov 30-Dec 6</text><rect class="bar-em" x="130" y="36" width="542" height="16" rx="3"/><text x="680" y="48" class="chart-val">43</text>
+</svg></div>
+<p class="note">Daily pageviews, Nov 30 - Dec 6. The jump from Dec 4 lines up with Anu&#x27;s request and the lesson week.</p>
+<div class="chart-wrap"><svg class="chart" viewBox="0 0 720 132" width="100%" height="132" role="img" aria-label="Daily pageviews"><line class="chart-axis" x1="12" y1="102" x2="708" y2="102"/>
+<rect class="bar" x="12.0" y="96.0" width="90.85714285714286" height="6.0" rx="3"/>
+<text x="57.42857142857143" y="90.0" class="chart-val vcenter">1</text><text x="57.42857142857143" y="118" class="chart-label vcenter">Mon 11/30</text>
+<rect class="bar" x="112.85714285714286" y="96.0" width="90.85714285714286" height="6.0" rx="3"/>
+<text x="158.28571428571428" y="90.0" class="chart-val vcenter">1</text><text x="158.28571428571428" y="118" class="chart-label vcenter">Tue 12/1</text>
+<rect class="bar-zero" x="213.71428571428572" y="99" width="90.85714285714286" height="3" rx="1"/>
+<text x="259.14285714285717" y="96.0" class="chart-val vcenter">0</text><text x="259.14285714285717" y="118" class="chart-label vcenter">Wed 12/2</text>
+<rect class="bar-zero" x="314.57142857142856" y="99" width="90.85714285714286" height="3" rx="1"/>
+<text x="360.0" y="96.0" class="chart-val vcenter">0</text><text x="360.0" y="118" class="chart-label vcenter">Thu 12/3</text>
+<rect class="bar" x="415.42857142857144" y="18.0" width="90.85714285714286" height="84.0" rx="3"/>
+<text x="460.8571428571429" y="12.0" class="chart-val vcenter">14</text><text x="460.8571428571429" y="118" class="chart-label vcenter">Fri 12/4</text>
+<rect class="bar" x="516.2857142857143" y="18.0" width="90.85714285714286" height="84.0" rx="3"/>
+<text x="561.7142857142858" y="12.0" class="chart-val vcenter">14</text><text x="561.7142857142858" y="118" class="chart-label vcenter">Sat 12/5</text>
+<rect class="bar" x="617.1428571428571" y="24.0" width="90.85714285714286" height="78.0" rx="3"/>
+<text x="662.5714285714286" y="18.0" class="chart-val vcenter">13</text><text x="662.5714285714286" y="118" class="chart-label vcenter">Sun 12/6</text>
+</svg></div>
+<table><thead><tr><th class="">Top pages this week</th><th class="num">Views</th></tr></thead><tbody><tr><td class="">Home /</td><td class="num">16</td></tr><tr><td class="">/thanks/ (lesson request sent)</td><td class="num">3</td></tr><tr><td class="">/tennis-lessons/southbury-ct</td><td class="num">2</td></tr><tr><td class="">/tennis-lessons</td><td class="num">2</td></tr><tr><td class="">/mmp-program</td><td class="num">2</td></tr><tr><td class="">/about</td><td class="num">2</td></tr><tr><td class="">/tennis-lessons/middlebury-ct</td><td class="num">1</td></tr><tr><td class="">/tennis-lessons/newtown-ct</td><td class="num">1</td></tr></tbody></table>
+<p class="note">Last week&#x27;s town-page views were spread over 14 town pages (Waterbury led with 2). Referrers this week: internal clicks 15, direct or unknown 9, Google 2. Page and referrer lists use GoatCounter&#x27;s Nov 30 - Dec 6 window.</p>
+<table><thead><tr><th class="">Google searches (last 7 days)</th><th class="num">Clicks</th><th class="num">Impressions</th></tr></thead><tbody><tr><td class="">beginner tennis lessons near me</td><td class="num">1</td><td class="num">1</td></tr><tr><td class="">tennis leagues in waterbury</td><td class="num">0</td><td class="num">2</td></tr><tr><td class="">middlebury racquet club</td><td class="num">0</td><td class="num">2</td></tr><tr><td class="">tennis teacher</td><td class="num">0</td><td class="num">1</td></tr><tr><td class="">tennis tournaments in waterbury</td><td class="num">0</td><td class="num">1</td></tr><tr><td class="">tennis leagues in watertown</td><td class="num">0</td><td class="num">1</td></tr><tr><td class="">danbury grassroots academy</td><td class="num">0</td><td class="num">1</td></tr></tbody></table>
+<p class="note">Search Console, last 28 days: 5 clicks, 85 impressions, avg position 11. Not indexed: 3 redirects, 3 crawled but not indexed, 1 noindex, 1 alternate canonical. Baseline from Kan: 81 pageviews and 6 lesson-request events Nov 23 - Dec 6, which matches the two weeks charted above.</p>
+</section>
+<section class="block"><div class="section-head"><h2>Career growth ideas</h2>
+<p class="caption">Approved by Noah on Dec 7, 2026</p>
+</div>
+<table class="ideas"><thead><tr><th class="">Idea</th><th class="">Why</th><th class="">Status</th></tr></thead><tbody><tr><td class=" tone-success">Quick win: Follow up on the SC leads</td><td class="">Mount Pleasant offer ($35/hr full-time), LTP Academy wants to meet, Daniel Island open to a role elsewhere.</td><td class="">Open. Offer decision pending.</td></tr><tr><td class=" tone-success">Quick win: Google Business Profile + reviews</td><td class="">Usually the biggest driver of local lesson requests; pairs with the town pages.</td><td class="">Not started. 3 happy clients ready to review.</td></tr><tr><td class="">Diadem Coach Advocate Program</td><td class="">Free starter gear, coach pricing, demo rackets, featured coach listing, dedicated rep.</td><td class=" tone-warning">Waiting on Luc&#x27;s PTR member number</td></tr><tr><td class="">Certifications: PTR 10 and Under, PTR Pickleball, USPTA</td><td class="">Widens what he can teach; some clubs (incl. Mount Pleasant&#x27;s posting) prefer USPTA.</td><td class="">Not started. USPTA workshop Mar 12-13 in Warwick, RI (see below).</td></tr><tr><td class="">Register with USTA Net Generation</td><td class="">Many parents look for youth coaches there.</td><td class="">Not started.</td></tr><tr><td class="">Group clinics and school-break camps</td><td class="">Pay more per hour than privates and bring in new students.</td><td class="">Not started.</td></tr><tr><td class="">High school assistant coach</td><td class="">Builds credibility and brings private students.</td><td class="">Spring 2027 openings found (see below).</td></tr><tr><td class="">Keep a tournament or UTR profile active</td><td class="">Serious juniors trust coaches who still compete.</td><td class="">Not started.</td></tr><tr><td class="">Offer pickleball lessons</td><td class="">High demand; skills carry over.</td><td class="">Not started.</td></tr></tbody></table>
+</section>
+<section class="block allow-break"><div class="section-head"><h2>New opportunities this week</h2>
+<p class="caption">Found by web search Dec 7. Check each posting for deadlines before acting.</p>
+</div>
+<div class="opp ">
+<div class="opp-head">
+<h3>Amity Regional HS: Assistant Girls Tennis Coach (Woodbridge, CT)</h3>
+<span class="pill">New</span>
+</div>
+<p class="detail">Same town as Oak Lane, so it fits his week. Spring season.</p>
+<span class="url">https://eduatlas.org/jobs/19bpm96b4vk-assistant-girls-tennis-coach</span>
+</div>
+<div class="opp ">
+<div class="opp-head">
+<h3>Cheshire HS: Girls Tennis Head Coach (Cheshire, CT)</h3>
+<span class="pill">New</span>
+</div>
+<p class="detail">Head-coach role near Middlebury for March-June 2027; strong credibility builder.</p>
+<span class="url">https://courtsidejobs.com/jobs/girls-tennis-coach-part-time-pcjfbhkb-bb83c5a3</span>
+</div>
+<div class="opp ">
+<div class="opp-head">
+<h3>USPTA certification workshop, Warwick, RI, Mar 12-13, 2027</h3>
+<span class="pill">New</span>
+</div>
+<p class="detail">Closest 2027 USPTA workshop to CT, listed with 7 spots left; USPTA is preferred by some clubs.</p>
+<span class="url">https://members.rspa.net/USPTA/USPTA/Education/Calendars/TeachingCertificationCalendar.aspx</span>
+</div>
+<div class="opp context">
+<div class="opp-head">
+<h3>Town of Mount Pleasant: Staff Tennis Pro (Recreation) posting</h3>
+<span class="pill context">Context</span>
+</div>
+<p class="detail">Likely the role behind Chris Waters&#x27; offer: privates at Whipple Rd, Royall Ave and Park West plus clinics and camps; USPTA preferred. Useful for weighing the offer.</p>
+<span class="url">https://courtsidejobs.com/jobs/tennis-instructor-szkbcgjp-3a7df828</span>
+</div>
+<div class="opp ">
+<div class="opp-head">
+<h3>Crew Pickleball Club, Mount Pleasant, SC: coaches wanted</h3>
+<span class="pill">New</span>
+</div>
+<p class="detail">Pickleball coaching side income if he moves to SC; they provide training.</p>
+<span class="url">https://www.crewpickleballclub.com/join-the-crew</span>
+</div>
+</section>
+<section class="block allow-break"><div class="section-head"><h2>All 16 clubs</h2>
+<p class="caption">Statuses as of Dec 7 per Noah, checked against the Zoho inbox Dec 7 (no new replies).</p>
+<p class="region-note">Showing all 16 clubs (8 Connecticut, 8 South Carolina).</p>
+</div>
+<table class="clubs"><thead><tr><th class="">Club</th><th class="">State</th><th class="">Contact</th><th class="">Stage</th><th class="">Status</th><th class="">Last contact</th></tr></thead><tbody><tr><td class="">Oak Lane Tennis Club, Woodbridge</td><td class="">CT</td><td class="">Luc&#x27;s boss</td><td><span class="chip success">Offer</span></td><td class="">Probationary coaching job, accepted Dec 2. Needs permission to use a court for his own private lessons.</td><td class="">Dec 2</td></tr><tr><td class="">Middlebury Racquet Club</td><td class="">CT</td><td class="">Matt</td><td><span class="chip success">Backup role</span></td><td class="">Agreed to add Luc as a backup for all pros.</td><td class="">Unknown</td></tr><tr><td class="">North Haven Health &amp; Racquet</td><td class="">CT</td><td class="">Anna Mobarak</td><td><span class="chip warm">Warm lead</span></td><td class="">Asked Luc to call or text Anna. Outcome unknown.</td><td class="">Nov 11</td></tr><tr><td class="">Big Sky Fitness, Farmington</td><td class="">CT</td><td class="">Unknown</td><td><span class="chip none">No openings</span></td><td class="">Resume on file, no opening.</td><td class="">Nov 17</td></tr><tr><td class="">Pinewoods, Torrington</td><td class="">CT</td><td class="">Bob</td><td><span class="chip none">No openings</span></td><td class="">No openings, resume on file.</td><td class="">Oct 28</td></tr><tr><td class="">Four Seasons Racquet Club, Wilton</td><td class="">CT</td><td class="">Unknown</td><td><span class="chip wait">Waiting</span></td><td class="">No reply. Second follow-up sent.</td><td class="">Dec 2</td></tr><tr><td class="">Trumbull Racquet Club</td><td class="">CT</td><td class="">Charles Akinloye</td><td><span class="chip wait">Waiting</span></td><td class="">No reply to the follow-up.</td><td class="">Dec 2</td></tr><tr><td class="">Tennis Club of Trumbull</td><td class="">CT</td><td class="">Unknown</td><td><span class="chip wait">Waiting</span></td><td class="">No reply to the follow-up.</td><td class="">Dec 2</td></tr><tr><td class="">Mount Pleasant Tennis Complex</td><td class="">SC</td><td class="">Chris Waters, Head Pro</td><td><span class="chip success">Offer</span></td><td class="">Met Luc and offered a full-time job at $35/hr. Luc&#x27;s decision is unknown.</td><td class="">Offer reported Dec 7</td></tr><tr><td class="">LTP Academy</td><td class="">SC</td><td class="">Patrick Hieber, GM</td><td><span class="chip warm">Warm lead</span></td><td class="">Wants to meet in person. Luc should text him.</td><td class="">Nov 16</td></tr><tr><td class="">Daniel Island Club</td><td class="">SC</td><td class="">Ben Cook</td><td><span class="chip warm">Warm lead</span></td><td class="">That site is fully staffed; open to a part-time or full-time hire elsewhere.</td><td class="">Nov 16</td></tr><tr><td class="">Snee Farm CC</td><td class="">SC</td><td class="">Neal Cavallon / Coach Mike Baker</td><td><span class="chip warm">Warm lead</span></td><td class="">Passed to Coach Mike Baker, who would reach out.</td><td class="">Nov 16</td></tr><tr><td class="">Creekside Club</td><td class="">SC</td><td class="">Ally Clarke</td><td><span class="chip warm">Warm lead</span></td><td class="">Asked whether in-town-only or part-time year round. Unanswered.</td><td class="">Nov 16</td></tr><tr><td class="">Wild Dunes</td><td class="">SC</td><td class="">Clayton Langheim</td><td><span class="chip wait">Waiting</span></td><td class="">No reply after the follow-up.</td><td class="">Nov 23</td></tr><tr><td class="">Peggy Bohne Tennis Center</td><td class="">SC</td><td class="">Unknown</td><td><span class="chip wait">Waiting</span></td><td class="">No reply after the follow-up.</td><td class="">Nov 23 (unconfirmed)</td></tr><tr><td class="">Maybank Tennis Center</td><td class="">SC</td><td class="">Unknown</td><td><span class="chip wait">Waiting</span></td><td class="">No reply. Follow-up delivery unconfirmed.</td><td class="">Nov 23</td></tr></tbody></table>
+</section>
+<section class="block"><div class="section-head"><h2>Sources checked this run</h2></div>
+<ul class="checks">
+<li>Zoho inbox for club replies <span class="meta">— Dec 7: none new since Nov 17</span></li>
+<li>GoatCounter for morematchpoints.com <span class="meta">— Dec 7</span></li>
+<li>Google Search Console <span class="meta">— Dec 7</span></li>
+<li>Lesson-request inboxes <span class="meta">— Dec 7: 1 real inquiry (Anu), tests skipped</span></li>
+<li>New opportunities web scan <span class="meta">— Dec 7</span></li>
+</ul></section>
+</body></html>

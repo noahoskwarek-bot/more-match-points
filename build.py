@@ -37,7 +37,7 @@ TOWN_LIST = ', '.join(x['name'] for x in TOWNS[:-1]) + ' and ' + TOWNS[-1]['name
 def fill(v):
     """{price} and {towns} in any site.json / towns.json text -> the single price setting / every town."""
     if isinstance(v, str):
-        return v.replace('{price}', PRICE).replace('{towns}', TOWN_LIST).replace('{mmp_price}', MMP_PRICE)
+        return v.replace('{price}', PRICE).replace('{towns}', TOWN_LIST).replace('{town_count}', str(len(TOWNS))).replace('{mmp_price}', MMP_PRICE)
     if isinstance(v, list):
         return [fill(x) for x in v]
     if isinstance(v, dict):
@@ -227,7 +227,7 @@ def foot(sticky=True):
     year = BUILD_DATE[:4]
     return f'''<footer class="foot"><div class="wrap">
 <div class="foot-brand">{mark()}<div><p class="word">{e(S['name'])}</p><p>{e(S['footer_line'])}</p></div></div>
-<p class="foot-area">Private tennis lessons in {e(AREAS)}</p>
+<p class="foot-area">Private tennis lessons · {e(AREAS)}</p>
 <nav class="foot-towns" aria-label="Tennis lessons by town"><p class="foot-h"><a href="{u('tennis-lessons/')}">Locations</a></p><ul>{''.join(f'<li><a href="{u("tennis-lessons/" + x["slug"] + "/")}">{e(x["name"])}</a></li>' for x in TOWNS)}</ul></nav>
 <p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a></p>
 <p><a class="foot-cta" href="{u()}#request">Request a lesson {ARROW}</a></p>

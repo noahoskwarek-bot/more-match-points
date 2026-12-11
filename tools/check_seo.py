@@ -15,7 +15,6 @@ def walk(n, f):
         [walk(v, f) for v in n]
 for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True)):
     rel = os.path.relpath(path, ROOT).replace('index.html', '')
-    if rel.startswith('r/'): continue  # unlisted private reports, noindex, not SEO pages
     if rel.startswith('thanks'):
         continue
     h = open(path, encoding='utf-8').read()

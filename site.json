@@ -423,5 +423,13 @@
       "Cheshire",
       "Danbury"
     ]
+  },
+  "charleston": {
+    "title": "Private Tennis Lessons, Mount Pleasant & Charleston SC | More Match Points",
+    "description": "Private tennis lessons in Mount Pleasant & Charleston, SC with PTR-certified coach Lucas Oskwarek. $65/hr holiday-break sessions, Dec 27\u201331, 2026.",
+    "price": 65,
+    "cal_link": "morematchpoints/charleston",
+    "form_subject": "Next SC Trip Waitlist \u2014 More Match Points",
+    "_help": "Visiting-coach page /charleston/. price = SC visiting lesson price in whole dollars (separate from the CT lesson price). cal_link = Cal.com event used by the inline embed and direct link. form_subject = _subject on the waitlist form, which posts to the same Formspree form_endpoint as lesson requests."
   }
 }

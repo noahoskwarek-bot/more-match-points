@@ -225,14 +225,14 @@ def nav(path=''):
             f'</ul></nav>')
 
 
-def foot(sticky=True):
-    bar = f'<div class="sticky" id="sticky"><a class="btn optic block" href="{u()}#request">Request a lesson {ARROW}</a></div>\n' if sticky else ''
+def foot(sticky=True, sticky_href=None, sticky_label='Request a lesson'):
+    bar = f'<div class="sticky" id="sticky"><a class="btn optic block" href="{sticky_href or u() + '#request'}">{e(sticky_label)} {ARROW}</a></div>\n' if sticky else ''
     year = BUILD_DATE[:4]
     return f'''<footer class="foot"><div class="wrap">
 <div class="foot-brand">{mark()}<div><p class="word">{e(S['name'])}</p><p>{e(S['footer_line'])}</p></div></div>
 <p class="foot-area">Private tennis lessons · {e(AREAS)}</p>
 <nav class="foot-towns" aria-label="Tennis lessons by town"><p class="foot-h"><a href="{u('tennis-lessons/')}">Locations</a></p><ul>{''.join(f'<li><a href="{u("tennis-lessons/" + x["slug"] + "/")}">{e(x["name"])}</a></li>' for x in TOWNS)}</ul></nav>
-<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('high-school-prep/')}">High School Prep</a><a href="{u('ct-tennis-courts/')}">Public Courts Guide</a><a href="{u('clients/')}">🔒 Client Booking</a></p>
+<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('high-school-prep/')}">High School Prep</a><a href="{u('ct-tennis-courts/')}">Public Courts Guide</a><a href="{u('charleston/')}">Charleston, SC Visits</a><a href="{u('clients/')}">🔒 Client Booking</a></p>
 <p><a class="foot-cta" href="{u()}#request">Request a lesson {ARROW}</a></p>
 <p class="fine">© {year} {e(S['name'])}</p>
 </div></footer>
@@ -836,11 +836,11 @@ def referral_callout():
 
 SITEMAP_DEFAULT_LASTMOD = '2026-10-24'
 LASTMOD = {'': '2026-12-12', 'about/': '2026-12-12', 'faq/': '2026-12-12', 'tennis-lessons/': '2026-12-12',
-           'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12'}
+           'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12', 'charleston/': '2026-12-12'}
 
 
 def sitemap_paths():
-    return [''] + ['tennis-lessons/'] + [f'tennis-lessons/{x["slug"]}/' for x in TOWNS] + ['mmp-program/', 'about/', 'faq/', 'high-school-prep/', 'ct-tennis-courts/']
+    return [''] + ['tennis-lessons/'] + [f'tennis-lessons/{x["slug"]}/' for x in TOWNS] + ['mmp-program/', 'about/', 'faq/', 'high-school-prep/', 'ct-tennis-courts/', 'charleston/']
 
 
 def lastmod_for(path):
@@ -929,6 +929,127 @@ def clients_page():
     return page.replace('</body>', f'<script>{CLIENTS_JS}</script>\n</body>')
 
 
+CH = S['charleston']
+CH_PRICE = f'${CH["price"]}'
+CH_CAL = 'https://cal.com/' + CH['cal_link']
+
+
+def sc_city(name):
+    return {'@type': 'City', 'name': f'{name}, SC', 'containedInPlace': {'@type': 'State', 'name': 'South Carolina'}}
+
+
+CHARLESTON_CAL_JS = r"""(function(){
+var started=false;
+function startCal(){
+  if(started)return;started=true;
+  (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(api,namespace)}p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
+  Cal("init","charleston",{origin:"https://app.cal.com"});
+  Cal.ns["charleston"]("inline",{elementOrSelector:"#cal-inline",config:{layout:"month_view"},calLink:"%(link)s"});
+  Cal.ns["charleston"]("ui",{hideEventTypeDetails:false,layout:"month_view"});
+}
+startCal();
+})();""" % {'link': CH['cal_link']}
+
+CHARLESTON_FORM_JS = r"""(function(){
+/* SC trip waitlist form: same Formspree JSON submit as the lesson request form, with an inline thank-you instead of /thanks/. */
+var wf=document.getElementById('sc-waitlist-form');
+if(!wf||!window.fetch||!window.FormData)return;
+var we=document.getElementById('wl-err'),ok=document.getElementById('wl-ok'),wb=wf.querySelector('button[type=submit]');
+wf.addEventListener('submit',function(ev){ev.preventDefault();if(we)we.hidden=true;if(wb){wb.disabled=true;wb.setAttribute('aria-busy','true');}
+fetch(wf.action,{method:'POST',body:new FormData(wf),headers:{'Accept':'application/json'}}).then(function(r){
+if(!r.ok)throw new Error(r.status);
+wf.hidden=true;if(ok){ok.hidden=false;ok.focus();}
+try{var g=window.goatcounter;if(g&&g.count)g.count({path:'sc-waitlist',title:'SC trip waitlist signup',event:true});}catch(_){}}).catch(function(){
+if(wb){wb.disabled=false;wb.removeAttribute('aria-busy');}if(we){we.hidden=false;we.focus();}});});
+})();"""
+
+
+def charleston_waitlist_form():
+    if not S.get('form_endpoint'):
+        return ''
+    return f'''<form class="form" id="sc-waitlist-form" action="{e(S['form_endpoint'])}" method="POST" aria-labelledby="wl-form-title">
+<h3 id="wl-form-title">Notify me before the next SC trip</h3>
+<input type="hidden" name="_subject" value="{e(CH['form_subject'])}">
+<input type="hidden" name="form_type" value="SC trip waitlist">
+<div class="honey" aria-hidden="true"><label for="wl-gotcha">Leave this empty</label><input id="wl-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<div class="grid2">
+<div class="field"><label for="wl-name">Name</label><input id="wl-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="wl-email">Email</label><input id="wl-email" name="email" type="email" autocomplete="email" required aria-describedby="wl-email-hint"><span id="wl-email-hint" class="hint">Only used to tell you about Lucas\u2019s next SC trip.</span></div>
+</div>
+<div class="field"><label for="wl-area">Neighborhood / Area</label><input id="wl-area" name="neighborhood_area" type="text" placeholder="e.g. Mount Pleasant, Daniel Island, downtown Charleston"></div>
+<div class="field"><label for="wl-note">Note <span class="hint">Optional: who\u2019s playing, skill level, or anything else</span></label><textarea id="wl-note" name="note" rows="4"></textarea></div>
+<p class="form-err" id="wl-err" role="alert" tabindex="-1" hidden>Sorry, that didn\u2019t go through. Please check your connection and try again in a moment.</p>
+<button class="btn optic block" type="submit">Notify me {ARROW}</button>
+</form>
+<div class="wl-ok" id="wl-ok" role="status" tabindex="-1" hidden><p class="wl-ok-t">You\u2019re on the list!</p><p>Thanks. Lucas will reach out before his next Mount Pleasant &amp; Charleston trip.</p></div>'''
+
+
+def charleston_page():
+    """Visiting private lessons in Mount Pleasant / Charleston, SC. Indexable, in the sitemap, footer link only."""
+    path = 'charleston/'
+    items = [('Home', ''), ('Mount Pleasant & Charleston, SC', path)]
+    sc_offer = {'@type': 'Offer', 'name': '1-on-1 private tennis lesson (60 minutes), Mount Pleasant & Charleston, SC',
+                'price': str(CH['price']), 'priceCurrency': 'USD', 'url': BASE_URL + '/' + path + '#book',
+                'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': str(CH['price']), 'priceCurrency': 'USD',
+                                       'unitCode': 'HUR', 'unitText': 'hour',
+                                       'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'HUR'}}}
+    svc = {'@type': 'Service', '@id': BASE_URL + '/' + path + '#service',
+           'name': 'Private tennis lessons in Mount Pleasant & Charleston, SC', 'serviceType': 'Private tennis lessons',
+           'provider': {'@id': BIZ_ID},
+           'areaServed': [sc_city('Mount Pleasant'), sc_city('Daniel Island'), sc_city('Charleston')],
+           'offers': sc_offer, 'url': BASE_URL + '/' + path}
+    h1 = '<span class="ln">Private tennis lessons in</span> <span class="ln hi">Mount Pleasant &amp; Charleston, SC</span>'
+    lede = (f'PTR-Certified Coach {S["coach"]} (USTA Safe Play Approved) is visiting from Connecticut for limited '
+            'holiday-break sessions, Dec 27\u201331, 2026.')
+    buttons = (f'<a class="btn optic" href="#book">Book a session {ARROW}</a>'
+               f'<a class="btn line" href="#waitlist">Notify me about the next trip</a>')
+    details = ''.join(f'<li>{TICK}<span>{x}</span></li>' for x in [
+        f'<strong>{e(CH_PRICE)}/hr</strong>: 60-minute private lessons',
+        'Happy to travel to your neighborhood or HOA court in Mount Pleasant, Daniel Island and Charleston',
+        'Also available for <strong>2\u20134 player small-group hitting sessions</strong> on request'])
+    card = f'''<aside class="price-card mini" aria-label="Visiting lesson price">
+<p class="pc-tag">Visiting private lesson</p>
+<p class="amount"><span class="cur">$</span>{e(CH['price'])}</p>
+<p class="per">per 60-minute lesson</p>
+<ul class="pc-list"><li>{TICK}1-on-1 private lessons</li><li>{TICK}Holiday break: Dec 27\u201331, 2026</li><li>{TICK}Small-group hitting sessions on request</li></ul>
+<a class="btn optic block" href="#book">Book a session {ARROW}</a>
+</aside>'''
+    body = f'''<main id="main">
+{page_hero('Visiting from Connecticut · Holiday break 2026', h1, lede, items, buttons)}
+<section class="light town-sec" id="details" aria-labelledby="details-title"><div class="wrap town-grid">
+<div class="prose reveal"><h2 class="h2s" id="details-title">Holiday-break lessons in the Lowcountry.</h2>
+<p>{e(S['coach'])}, a PTR-Certified tennis coach based in Connecticut, is in the Mount Pleasant and Charleston area from Dec 26, 2026 to Jan 1, 2027, with lesson slots open Dec 27\u201331, 2026. Each private lesson is a full 60 minutes, 1-on-1, built around your level, from first-time players to competitive juniors and adults.</p>
+<ul class="sc-details">{details}</ul>
+<div class="sc-trust">{usta_badge()}</div>
+<div class="note"><h3>Trip dates</h3><ul><li>In town: Dec 26, 2026 \u2013 Jan 1, 2027</li><li>Booking slots open: Dec 27\u201331, 2026</li></ul><p>Pick a time on the booking calendar below. Missed this window? Join the waitlist to hear first about the next SC trip.</p></div></div>
+{card}
+</div></section>
+<section class="book sc-book" id="book" aria-labelledby="sc-book-title"><div class="wrap">
+<div class="sec-head"><p class="kicker">Book</p><h2 id="sc-book-title">Book your SC session.</h2>
+<p class="body">Choose an open time between Dec 27 and Dec 31, 2026. {e(CH_PRICE)}/hr for 60-minute private lessons. Mention your neighborhood or HOA court, or ask about a 2\u20134 player small-group hitting session, in the booking notes.</p></div>
+<div class="cal-inline" id="cal-inline" aria-label="Charleston booking calendar"></div>
+<p class="clients-fallback">Prefer a full page, or having trouble with the calendar? <a href="{CH_CAL}" target="_blank" rel="noopener">Open the Charleston booking page on Cal.com</a></p>
+<p class="more"><a class="btn optic" href="{CH_CAL}" target="_blank" rel="noopener">Book on Cal.com {ARROW}<span class="sr"> (opens in a new tab)</span></a></p>
+<noscript><p class="clients-noscript">The booking calendar needs JavaScript. <a href="{CH_CAL}">Book directly on Cal.com</a>.</p></noscript>
+</div></section>
+<section class="book sc-wait" id="waitlist" aria-labelledby="wl-title"><div class="wrap book-grid">
+<div class="sec-head"><p class="kicker">Next SC trip</p><h2 id="wl-title">Notify me before the next SC trip.</h2>
+<p class="body">Missed the Dec 27\u201331 window, or planning ahead? Leave your details and you\u2019ll get first dibs on Lucas\u2019s next Mount Pleasant &amp; Charleston visit.</p></div>
+<div>{charleston_waitlist_form()}</div>
+</div></section>
+<section class="area near"><div class="wrap">
+<div class="sec-head"><p class="kicker">More Match Points</p><h2>Based in Connecticut</h2>
+<p class="body">Outside the SC trip dates, Lucas teaches private lessons across Connecticut. {e(AREAS)}.</p></div>
+<p class="more"><a class="btn optic" href="{u()}#request">Connecticut lessons {ARROW}</a> <a class="text-link" href="{u('about/')}">About Lucas {ARROW}</a> <a class="text-link" href="{u('high-school-prep/')}">High school tryout prep {ARROW}</a></p>
+</div></section>
+</main>
+'''
+    page = head(CH['title'], CH['description'], path, ld_extra=[crumbs(items), svc]) + body + foot(
+        sticky_href='#book', sticky_label='Book a session')
+    page = page.replace('<link rel="canonical"', '<meta name="robots" content="index, follow">\n<link rel="canonical"', 1)
+    return page.replace('</body>', f'<script>{CHARLESTON_CAL_JS}</script>\n<script>{CHARLESTON_FORM_JS}</script>\n</body>')
+
+
 def simple(title, desc, path, h, text, buttons):
     body = f'''<main id="main"><section class="hero simple"><div class="wrap">
 <p class="eyebrow"><span class="dotb" aria-hidden="true"></span>{e(S['name'])}</p>
@@ -958,6 +1079,7 @@ def outputs():
         'mmp-program/index.html': program_page(),
         'high-school-prep/index.html': hs_prep_page(),
         'ct-tennis-courts/index.html': courts_page(),
+        'charleston/index.html': charleston_page(),
         'site.webmanifest': json.dumps({'name': S['name'], 'short_name': S['short_name'], 'start_url': u(), 'scope': u(),
                                         'display': 'browser', 'background_color': art.NAVY, 'theme_color': art.NAVY,
                                         'icons': [{'src': u('icon-192.png'), 'sizes': '192x192', 'type': 'image/png'},

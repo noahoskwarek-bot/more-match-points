@@ -63,7 +63,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
     if rel != '': need |= {'BreadcrumbList'}
     if rel == 'about/': need |= {'ProfilePage', 'EducationalOccupationalCredential'}
     prices = set(re.findall(r'"price": "([^"]+)"', h))
-    if prices != {str(S['price'])}: errors.append(f'{rel}: schema prices {prices} != {S["price"]}')
+    # /charleston/ lists the SC visiting price ($65) on its Service offer; the site-wide business offer stays at the CT price.
+    want = {str(S['price']), str(S['charleston']['price'])} if rel == 'charleston/' else {str(S['price'])}
+    if prices != want: errors.append(f'{rel}: schema prices {prices} != {sorted(want)}')
     if not re.search(r'<a class="dd-link" href="/tennis-lessons/"', h) or not re.search(r'<a class="dd-link" href="/about/"', h):
         errors.append(f'{rel}: no-JS nav links to /tennis-lessons/ and /about/ missing')
     if rel in ('', 'about/'):
@@ -83,6 +85,20 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
                 if not c.get('address') or not c.get('sources'): errors.append(f'{rel}: court {c.get("name")} missing address or source')
                 if c['name'] not in h or c['address'] not in html.unescape(h): errors.append(f'{rel}: court {c["name"]} not rendered')
     if rel == 'faq/': need |= {'FAQPage', 'Question', 'Answer'}
+    if rel == 'charleston/':
+        need |= {'Service'}
+        if '<meta name="robots" content="index, follow">' not in h: errors.append(f'{rel}: missing index, follow')
+        if 'id="cal-inline"' not in h or 'calLink:"morematchpoints/charleston"' not in h or 'href="https://cal.com/morematchpoints/charleston"' not in h:
+            errors.append(f'{rel}: Cal.com charleston embed or direct link missing')
+        form = h.split('id="sc-waitlist-form"', 1)[-1].split('</form>', 1)[0]
+        if f'<form class="form" id="sc-waitlist-form" action="{S["form_endpoint"]}"' not in h:
+            errors.append(f'{rel}: waitlist form endpoint mismatch')
+        for fld in ('name="_subject" value="Next SC Trip Waitlist — More Match Points"', 'name="_gotcha"', 'name="name"', 'name="email"', 'name="neighborhood_area"', 'name="note"'):
+            if fld not in form: errors.append(f'{rel}: waitlist form missing {fld}')
+        if S['usta']['url'] not in h: errors.append(f'{rel}: USTA coach profile link missing')
+        lm = re.search(r'<loc>' + re.escape(url) + r'</loc><lastmod>([^<]+)</lastmod>', open(os.path.join(ROOT, 'sitemap.xml')).read())
+        if not lm or lm.group(1) != '2026-12-12': errors.append(f'{rel}: sitemap lastmod {lm and lm.group(1)} != 2026-12-12')
+        if 'href="/charleston/"' not in open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(): errors.append('home: footer link to /charleston/ missing')
     if rel.startswith('tennis-lessons/') and rel != 'tennis-lessons/': need |= {'Service'}
     miss = need - set(types)
     if miss: errors.append(f'{rel}: missing schema {sorted(miss)}')

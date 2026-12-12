@@ -218,6 +218,7 @@ def nav(path=''):
             f'{tes}'
             f'<li><a href="{u("mmp-program/")}">MMP Program</a></li>'
             f'{dropdown("loc", "Locations", u("tennis-lessons/"), locs)}{dropdown("about", "About", u("about/"), about)}'
+            f'<li><a href="{u("clients/")}">Client Booking</a></li>'
             f'<li class="nav-cta"><a class="btn optic block" href="{u()}#request">Request a lesson {ARROW}</a></li>'
             f'</ul></nav>')
 
@@ -229,7 +230,7 @@ def foot(sticky=True):
 <div class="foot-brand">{mark()}<div><p class="word">{e(S['name'])}</p><p>{e(S['footer_line'])}</p></div></div>
 <p class="foot-area">Private tennis lessons · {e(AREAS)}</p>
 <nav class="foot-towns" aria-label="Tennis lessons by town"><p class="foot-h"><a href="{u('tennis-lessons/')}">Locations</a></p><ul>{''.join(f'<li><a href="{u("tennis-lessons/" + x["slug"] + "/")}">{e(x["name"])}</a></li>' for x in TOWNS)}</ul></nav>
-<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a></p>
+<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('clients/')}">Client Booking</a></p>
 <p><a class="foot-cta" href="{u()}#request">Request a lesson {ARROW}</a></p>
 <p class="fine">© {year} {e(S['name'])}</p>
 </div></footer>
@@ -741,6 +742,7 @@ def clients_page():
 <p class="form-err" id="clients-err" role="alert" hidden>That passcode isn\u2019t right. Please check it and try again.</p>
 <button class="btn optic block" type="submit">Unlock booking {ARROW}</button>
 </form>
+<p class="clients-new">For current clients — new to More Match Points? <a href="{u()}#request">Contact Luc to schedule your first lesson.</a></p>
 <noscript><p class="clients-noscript">Please turn on JavaScript to enter the client passcode.</p></noscript>
 </div>
 <div class="clients-book" id="clients-book" hidden>

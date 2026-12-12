@@ -413,3 +413,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .clients-fallback{margin-top:22px;color:#dfe4f1}
 .clients-fallback a{color:var(--optic);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:700px){.cal-inline{min-height:760px;border-radius:14px}}
+.clients-new{max-width:760px;margin-top:18px;font-size:15px;color:var(--mut-d)}
+.clients-new a{color:var(--optic);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* Keep the desktop nav on one line after adding the Client Booking link. */
+@media (min-width:1200px) and (max-width:1319px){
+  .top .wrap{gap:10px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .nav-list>li>a,.dd-btn{padding:0 6px;font-size:14px}
+  .top .brand{gap:8px}
+  .top .brand .word{font-size:20px;letter-spacing:.03em}
+  .top .brand .mark{width:26px;height:26px}
+  .hdr-cta.btn.sm{padding:0 14px;font-size:14px}
+}
+@media (min-width:980px) and (max-width:1099px){
+  .nav-list>li>a,.dd-btn{padding:0 4px;font-size:13.5px}
+  .top .wrap{gap:8px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .hdr-cta.btn.sm{padding:0 12px}
+  .top .brand .word{font-size:19px}
+}
+@media (min-width:980px) and (max-width:999px){
+  .nav-list>li>a,.dd-btn{padding:0 3px;font-size:13px}
+  .top .brand{gap:6px}
+  .top .brand .word{font-size:18px}
+  .hdr-cta.btn.sm{padding:0 10px;font-size:13.5px}
+}

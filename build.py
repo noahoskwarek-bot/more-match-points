@@ -142,9 +142,9 @@ def jsonld(extra=()):
     return json.dumps(data, ensure_ascii=False, indent=1).replace('</', '<\\/')
 
 
-def head(title, desc, path, noindex=False, ld_extra=(), og=None):
+def head(title, desc, path, noindex=False, ld_extra=(), og=None, robots_content='noindex'):
     canon = BASE_URL + '/' + path
-    robots = '<meta name="robots" content="noindex">\n' if noindex else ''
+    robots = f'<meta name="robots" content="{robots_content}">\n' if noindex else ''
     ld = '' if noindex else f'<script type="application/ld+json">\n{jsonld(ld_extra)}\n</script>\n'
     og = og or 'images/og-image.png'
     return f'''<!doctype html>
@@ -691,6 +691,70 @@ def sitemap():
             + urls + '</urlset>\n')
 
 
+CLIENTS_JS = r"""(function(){
+var KEY='mmp_clients_unlocked',CODE='mmp',started=false;
+var gate=document.getElementById('clients-gate'),book=document.getElementById('clients-book');
+var form=document.getElementById('clients-form'),inp=document.getElementById('clients-pass'),err=document.getElementById('clients-err');
+function startCal(){
+  if(started)return;started=true;
+  (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(api,namespace)}p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
+  Cal("init","private-lesson",{origin:"https://app.cal.com"});
+  Cal.ns["private-lesson"]("inline",{elementOrSelector:"#cal-inline",config:{layout:"month_view"},calLink:"morematchpoints/private-lesson"});
+  Cal.ns["private-lesson"]("ui",{hideEventTypeDetails:false,layout:"month_view"});
+}
+function unlock(focus){
+  gate.hidden=true;book.hidden=false;startCal();
+  if(focus){var h=document.getElementById('clients-title');if(h)h.focus();}
+}
+var saved=false;try{saved=localStorage.getItem(KEY)==='1'}catch(_){}
+if(saved)unlock(false);
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var v=(inp.value||'').trim().toLowerCase();
+  if(v===CODE){
+    try{localStorage.setItem(KEY,'1')}catch(_){}
+    err.hidden=true;inp.removeAttribute('aria-invalid');
+    unlock(true);
+  }else{
+    err.hidden=false;inp.setAttribute('aria-invalid','true');inp.focus();inp.select();
+  }
+});
+inp.addEventListener('input',function(){if(!err.hidden){err.hidden=true;inp.removeAttribute('aria-invalid');}});
+})();"""
+
+
+def clients_page():
+    """Private, unlisted client booking page at /clients/: passcode gate (client-side only) + Cal.com inline embed.
+    noindex,nofollow, not in the sitemap, not linked from the nav or footer."""
+    path = 'clients/'
+    cal = 'https://cal.com/morematchpoints/private-lesson'
+    intro = (f'60-minute Private Tennis Lessons ({PRICE} single; {PROG["lessons"]}-lesson {MMP_PRICE} and '
+             f'{PLUS["lessons"]}-lesson {PLUS_PRICE} packages available).')
+    body = f"""<main id="main"><section class="hero simple clients"><div class="wrap">
+<p class="eyebrow"><span class="dotb" aria-hidden="true"></span>Client booking</p>
+<h1 id="clients-title" tabindex="-1"><span class="ln">Book your</span> <span class="ln hi">next lesson.</span></h1>
+<div class="clients-gate" id="clients-gate">
+<p class="lede">This page is for More Match Points clients. Enter your client passcode to see the booking calendar.</p>
+<form class="form clients-form" id="clients-form" novalidate>
+<div class="field"><label for="clients-pass">Client passcode</label>
+<input id="clients-pass" name="passcode" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="clients-err"></div>
+<p class="form-err" id="clients-err" role="alert" hidden>That passcode isn\u2019t right. Please check it and try again.</p>
+<button class="btn optic block" type="submit">Unlock booking {ARROW}</button>
+</form>
+<noscript><p class="clients-noscript">Please turn on JavaScript to enter the client passcode.</p></noscript>
+</div>
+<div class="clients-book" id="clients-book" hidden>
+<p class="lede">{e(intro)}</p>
+<div class="cal-inline" id="cal-inline" aria-label="Booking calendar"></div>
+<p class="clients-fallback">Having trouble with the calendar? <a href="{cal}" target="_blank" rel="noopener">Open directly on Cal.com</a></p>
+</div>
+</div></section></main>
+"""
+    page = head(f'Client booking | {S["name"]}', 'Private booking page for More Match Points clients.', path,
+                noindex=True, robots_content='noindex, nofollow') + body + foot(sticky=False)
+    return page.replace('</body>', f'<script>{CLIENTS_JS}</script>\n</body>')
+
+
 def simple(title, desc, path, h, text, buttons):
     body = f'''<main id="main"><section class="hero simple"><div class="wrap">
 <p class="eyebrow"><span class="dotb" aria-hidden="true"></span>{e(S['name'])}</p>
@@ -708,6 +772,7 @@ def outputs():
         'thanks/index.html': simple(f'Thanks for your lesson request | {S["name"]}', 'Your lesson request was sent.', 'thanks/',
                                     'Thanks!', 'Your lesson request was sent. Lucas will get back to you soon to set up a time.',
                                     f'<a class="btn optic" href="{u()}">Back to the home page {ARROW}</a>'),
+        'clients/index.html': clients_page(),
         '404.html': simple(f'Page not found | {S["name"]}', S['description'], '404.html', 'Out of bounds.',
                            'That page doesn’t exist. Lessons, pricing and the request form are on the home page.',
                            f'<a class="btn optic" href="{u()}">Go to the home page {ARROW}</a><a class="btn line" href="{u()}#request">Request a lesson</a>'),

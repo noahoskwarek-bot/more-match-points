@@ -706,6 +706,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 }
 
 .area-note{margin:16px 0 0;color:var(--mut-d);font-size:1rem;max-width:36em}
+
+/* /clients/: unlisted client booking page (passcode gate + Cal.com inline embed) */
+.clients h1{font-size:clamp(3rem,14vw,6rem)}
+.clients h1:focus{outline:none}
+.clients-form{max-width:440px;margin-top:28px}
+.clients-form .field{margin-bottom:16px}
+.clients-form .btn{margin-top:4px}
+.clients-noscript{margin-top:16px;color:var(--mut-d)}
+.clients-book .lede{max-width:40em}
+.cal-inline{width:100%;min-height:700px;margin-top:28px;overflow:auto;border-radius:18px;background:var(--navy2);border:1px solid var(--hair-d)}
+.cal-inline iframe{border:0}
+.clients-fallback{margin-top:22px;color:#dfe4f1}
+.clients-fallback a{color:var(--optic);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:700px){.cal-inline{min-height:760px;border-radius:14px}}
 </style>
 </head>
 <body>

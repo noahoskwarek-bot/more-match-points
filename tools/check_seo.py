@@ -17,6 +17,20 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
     rel = os.path.relpath(path, ROOT).replace('index.html', '')
     if rel.startswith('thanks'):
         continue
+    if rel.startswith('clients'):
+        h = open(path, encoding='utf-8').read()
+        url = base + '/' + rel
+        # unlisted client booking page: must be noindex,nofollow, out of the sitemap, and not linked from anywhere
+        if '<meta name="robots" content="noindex, nofollow">' not in h: errors.append(f'{rel}: missing noindex, nofollow')
+        if url in sitemap: errors.append(f'{rel}: unlisted page is in sitemap')
+        if h.count('<h1') != 1: errors.append(f'{rel}: {h.count("<h1")} h1')
+        for other in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
+            if os.path.relpath(other, ROOT).replace('index.html', '').startswith('clients'):
+                continue
+            if re.search(r'href="[^"]*/clients/', open(other, encoding='utf-8').read()):
+                errors.append(f'{rel}: linked from {os.path.relpath(other, ROOT)}')
+        print(f'{rel:32} unlisted (noindex, nofollow; not in sitemap)')
+        continue
     h = open(path, encoding='utf-8').read()
     url = base + '/' + rel
     t = html.unescape(re.search(r'<title>(.*?)</title>', h).group(1))

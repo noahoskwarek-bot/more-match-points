@@ -292,5 +292,136 @@
       "Lessons must be completed within 10 weeks.",
       "Promise applies to students who attend all 8 sessions."
     ]
+  },
+  "usta": {
+    "name": "USTA Safe Play Approved Coach",
+    "number": "2018385769",
+    "approved_through": "Jul 29, 2027",
+    "url": "https://www.usta.com/tennis-coaches/lucas-oskwarek-2018385769"
+  },
+  "_usta_help": "USTA coach badge (home stats strip and /about/). Details supplied by Noah; the number and Safe Play date come from Lucas's USTA coach profile. Update approved_through when USTA renews it.",
+  "coach_photos": {
+    "kicker": "On the court",
+    "title": "On the court.",
+    "intro": "A few real photos from Lucas\u2019s lessons and court time.",
+    "items": [
+      {
+        "src": "images/coaching-indoor-lesson.jpg",
+        "width": 900,
+        "height": 1125,
+        "caption": "Indoor sessions",
+        "position": "50% 50%",
+        "alt": "A coach in a light blue shirt holds a tennis ball on an indoor court while a young player in a pink top waits across the net, with a cart of tennis balls beside the net"
+      },
+      {
+        "src": "images/coaching-outdoor-rally.jpg",
+        "width": 900,
+        "height": 1125,
+        "caption": "Outdoor drills",
+        "position": "50% 50%",
+        "alt": "Two players rally at the net on an outdoor blue hard court on a sunny day, one in a gray shirt and white cap and one in a light blue shirt, with a tennis ball in the air"
+      },
+      {
+        "src": "images/coaching-pomperaug-tennis.jpg",
+        "width": 900,
+        "height": 1125,
+        "caption": "Pomperaug roots",
+        "position": "50% 50%",
+        "alt": "A red Pomperaug Tennis shirt and a white tennis racquet hung on a chain-link fence next to a court"
+      }
+    ]
+  },
+  "google_reviews": {
+    "rating": "5.0",
+    "url": "https://g.page/r/Cb5Ro1m7skdJEBM/review",
+    "button": "Leave a Google Review",
+    "text": "Had a lesson with Lucas? A quick Google review helps other local players find him."
+  },
+  "_google_reviews_help": "Rating line only. Do not add review quotes or counts here; quotes belong in 'reviews' with permission.",
+  "winter": {
+    "kicker": "Year-round",
+    "title": "Year-round & winter/indoor lessons.",
+    "intro": "Tennis doesn\u2019t stop when it gets cold. Lessons run year-round: outdoor sessions in warm weather, and indoor court options by request when the weather turns.",
+    "points": [
+      "Warm weather: outdoor sessions on a public court near you.",
+      "Colder months: ask about indoor court options in your lesson request.",
+      "Indoor availability and any court fees are confirmed with you before your lesson is booked."
+    ],
+    "cta": "Ask about indoor lessons"
+  },
+  "referral": {
+    "title": "Refer a Friend \u2014 Get $15 Off Your Next Lesson",
+    "tag": "Client perk",
+    "text": "When a friend you refer books and completes their first lesson, you get $15 off your next lesson.",
+    "fine": "Have your friend mention your name in their lesson request so Lucas can credit you."
+  },
+  "hs_prep": {
+    "title": "High School & Junior Tennis Tryout Prep, CT | More Match Points",
+    "description": "1-on-1 tennis tryout and ladder-match prep for local CT high school and junior players, from a former Pomperaug #1 singles player. {price} per hour.",
+    "eyebrow": "High school & junior tryout prep",
+    "h1": [
+      "Tryout",
+      "prep."
+    ],
+    "lede": "Getting ready for spring tryouts or a spot on the ladder? 1-on-1 lessons for local high school and junior players, built around the points you actually have to win.",
+    "who_title": "Built for local high school players.",
+    "who": [
+      "Lucas played #1 singles for Pomperaug High School Varsity, won the SWC tournament and went through an undefeated season, so he knows what tryouts and ladder matches ask of a player. These lessons are for players at Pomperaug, Newtown, Nonnewaug, Cheshire, Danbury and other schools around the area who want to walk into tryouts ready.",
+      "Younger juniors working toward their first school team are welcome too. Put the player\u2019s age and school in your lesson request and Lucas will build the first lesson around where they are now."
+    ],
+    "focus_title": "What we work on.",
+    "focus": [
+      {
+        "title": "Serve under pressure",
+        "text": "A first serve that goes in when it counts, a second serve you can trust at 30-40, and a plan for where to put it."
+      },
+      {
+        "title": "Return with purpose",
+        "text": "Getting the return back deep and in play, reading the serve, and not giving away free points in the first shot of the rally."
+      },
+      {
+        "title": "Close out tight games",
+        "text": "Point play and tiebreak practice, staying steady when the score is close, and a simple game plan for ladder and challenge matches."
+      }
+    ],
+    "block_title": "How a prep block works.",
+    "block": [
+      {
+        "tag": "Step 1",
+        "title": "Baseline",
+        "points": [
+          "Lucas watches you play points",
+          "He picks the two or three things costing you the most"
+        ]
+      },
+      {
+        "tag": "Step 2",
+        "title": "Train",
+        "points": [
+          "Lessons built around those fixes",
+          "Drills that match how your school runs tryouts or ladder matches"
+        ]
+      },
+      {
+        "tag": "Step 3",
+        "title": "Test it",
+        "points": [
+          "Match-style points with the score on the line",
+          "So tryouts don\u2019t feel like the first time"
+        ]
+      }
+    ],
+    "winter_note": "Tryouts can come while it\u2019s still cold. Indoor court options are available by request.",
+    "teaser_kicker": "Tryout prep",
+    "teaser_title": "Make the team.",
+    "teaser_text": "1-on-1 prep for high school and junior players getting ready for tryouts and ladder matches at Pomperaug, Newtown, Nonnewaug, Cheshire, Danbury and nearby schools.",
+    "teaser_cta": "High school tryout prep",
+    "towns": [
+      "Southbury",
+      "Newtown",
+      "Woodbury",
+      "Cheshire",
+      "Danbury"
+    ]
   }
 }

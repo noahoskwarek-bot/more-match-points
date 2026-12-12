@@ -4,7 +4,9 @@ unique titles + descriptions, canonical = sitemap URL, one H1 per page, alt text
 import glob, json, os, re, sys, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(os.path.join(ROOT, 'site.json')))
-TOWNS = json.load(open(os.path.join(ROOT, 'towns.json')))['towns']
+_TJ = json.load(open(os.path.join(ROOT, 'towns.json')))
+TOWNS = _TJ['towns']
+TOWNS_GUIDE = _TJ['court_guide']
 base = S['base_url'].rstrip('/')
 sitemap = re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(ROOT, 'sitemap.xml')).read())
 errors, titles, descs = [], {}, {}
@@ -25,6 +27,10 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
         if '<meta name="robots" content="noindex, nofollow">' not in h: errors.append(f'{rel}: missing noindex, nofollow')
         if url in sitemap: errors.append(f'{rel}: unlisted page is in sitemap')
         if h.count('<h1') != 1: errors.append(f'{rel}: {h.count("<h1")} h1')
+        # referral perk lives in the unlocked view (#clients-book, hidden until the passcode is entered)
+        book = h.split('id="clients-book"', 1)[-1]
+        if 'Refer a Friend \u2014 Get $15 Off Your Next Lesson' not in book.split('id="cal-inline"')[0]: errors.append(f'{rel}: referral callout missing from unlocked view')
+        if 'id="cal-inline"' not in h or 'morematchpoints/private-lesson' not in h: errors.append(f'{rel}: Cal.com embed missing')
         print(f'{rel:32} unlisted (noindex, nofollow; not in sitemap)')
         continue
     h = open(path, encoding='utf-8').read()
@@ -60,6 +66,22 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
     if prices != {str(S['price'])}: errors.append(f'{rel}: schema prices {prices} != {S["price"]}')
     if not re.search(r'<a class="dd-link" href="/tennis-lessons/"', h) or not re.search(r'<a class="dd-link" href="/about/"', h):
         errors.append(f'{rel}: no-JS nav links to /tennis-lessons/ and /about/ missing')
+    if rel in ('', 'about/'):
+        usta = S['usta']['url']
+        if f'href="{usta}" target="_blank" rel="noopener"' not in h or S['usta']['number'] not in h: errors.append(f'{rel}: USTA Safe Play badge missing')
+    if rel == '':
+        g = S['google_reviews']['url']
+        if f'href="{g}" target="_blank" rel="noopener"' not in h or '5.0 ★ on Google' not in h: errors.append('home: Google Reviews strip missing')
+        if 'id="on-the-court"' not in h or h.count('loading="lazy"') < 3: errors.append('home: coaching photo section missing')
+        if 'id="winter"' not in h or 'href="/high-school-prep/"' not in h: errors.append('home: winter note or high school prep link missing')
+        if re.search(r'(?i)aggregaterating|ratingValue', h): errors.append('home: rating schema present')
+    if rel == 'faq/' and 'id="winter"' not in h: errors.append('faq/: winter/indoor note missing')
+    if rel in ('high-school-prep/', 'ct-tennis-courts/'): need |= {'Service'} if rel == 'high-school-prep/' else {'ItemList'}
+    if rel == 'ct-tennis-courts/':
+        for t in TOWNS_GUIDE['towns']:
+            for c in t['courts']:
+                if not c.get('address') or not c.get('sources'): errors.append(f'{rel}: court {c.get("name")} missing address or source')
+                if c['name'] not in h or c['address'] not in html.unescape(h): errors.append(f'{rel}: court {c["name"]} not rendered')
     if rel == 'faq/': need |= {'FAQPage', 'Question', 'Answer'}
     if rel.startswith('tennis-lessons/') and rel != 'tennis-lessons/': need |= {'Service'}
     miss = need - set(types)
@@ -74,6 +96,10 @@ words = {}
 for x in TOWNS:
     words[x['name']] = len(re.findall(r"[\w'#$-]+", ' '.join([x['lede']] + x['body'])))
     if not 150 <= words[x['name']] <= 500: errors.append(f'{x["name"]}: {words[x["name"]]} words')
+for it in S['coach_photos']['items']:
+    fp = os.path.join(ROOT, it['src'])
+    if not os.path.exists(fp): errors.append(f'missing image {it["src"]}')
+    elif os.path.getsize(fp) > 200 * 1024: errors.append(f'{it["src"]} over 200 KB')
 print('unique town copy words:', words)
 # rough uniqueness: share of 5-word shingles a town page shares with any other town
 def sh(x):

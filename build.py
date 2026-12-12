@@ -23,7 +23,9 @@ def read(p):
 
 
 S = json.loads(read('site.json'))
-TOWNS = json.loads(read('towns.json'))['towns']
+_TJ = json.loads(read('towns.json'))
+TOWNS = _TJ['towns']
+GUIDE = _TJ['court_guide']
 TOWNS = sorted(TOWNS, key=lambda x: x['name'].casefold())
 PRICE = f'${S["price"]}'
 PROG, PLUS = S['program'], S['program_plus']
@@ -45,7 +47,7 @@ def fill(v):
     return v
 
 
-S, TOWNS = fill(S), fill(TOWNS)
+S, TOWNS, GUIDE = fill(S), fill(TOWNS), fill(GUIDE)
 PROG, PLUS = S['program'], S['program_plus']
 BASE_URL = S['base_url'].rstrip('/')
 HOST = urlparse(BASE_URL).hostname
@@ -230,7 +232,7 @@ def foot(sticky=True):
 <div class="foot-brand">{mark()}<div><p class="word">{e(S['name'])}</p><p>{e(S['footer_line'])}</p></div></div>
 <p class="foot-area">Private tennis lessons · {e(AREAS)}</p>
 <nav class="foot-towns" aria-label="Tennis lessons by town"><p class="foot-h"><a href="{u('tennis-lessons/')}">Locations</a></p><ul>{''.join(f'<li><a href="{u("tennis-lessons/" + x["slug"] + "/")}">{e(x["name"])}</a></li>' for x in TOWNS)}</ul></nav>
-<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('clients/')}">🔒 Client Booking</a></p>
+<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('high-school-prep/')}">High School Prep</a><a href="{u('ct-tennis-courts/')}">Public Courts Guide</a><a href="{u('clients/')}">🔒 Client Booking</a></p>
 <p><a class="foot-cta" href="{u()}#request">Request a lesson {ARROW}</a></p>
 <p class="fine">© {year} {e(S['name'])}</p>
 </div></footer>
@@ -301,12 +303,12 @@ def index():
 <h2 id="cred-title" class="sr">Why train with Lucas</h2>
 <ul class="stat-row">{stats}</ul>
 <p class="stat-more"><a class="text-link" href="{u('about/')}">About Lucas and his experience {ARROW}</a></p>
-</div></section>
+{trust_row()}</div></section>
 {meaning_section()}<section class="how" id="how" aria-labelledby="how-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">How it works</p><h2 id="how-title">Request. Confirm. Play.</h2></div>
 <ol class="steps">{steps}</ol>
 </div></section>
-<section class="light price-sec" id="pricing" aria-labelledby="price-title"><div class="wrap price-grid">
+{photos_section()}<section class="light price-sec" id="pricing" aria-labelledby="price-title"><div class="wrap price-grid">
 <div class="sec-head reveal"><p class="kicker">Pricing</p><h2 id="price-title">Simple pricing.</h2>
 <p class="body">{e(S['price_intro'])}</p></div>
 <div class="price-card reveal">
@@ -324,7 +326,7 @@ def index():
 <p class="more"><a class="text-link" href="{u('tennis-lessons/')}">All locations {ARROW}</a></p></div>
 <div class="area-box reveal">{art.area_svg(TOWNS)}</div>
 </div></section>
-{reviews_section()}{winter_section()}{faq_block()}<section class="book" id="request" aria-labelledby="book-title" tabindex="-1"><div class="wrap book-grid">
+{hs_teaser()}{reviews_section()}{winter_section()}{faq_block()}<section class="book" id="request" aria-labelledby="book-title" tabindex="-1"><div class="wrap book-grid">
 <div class="sec-head"><p class="kicker">Book</p><h2 id="book-title">{e(S['book_title'])}</h2>
 <p class="body">{e(S['book_text'])}</p>
 <p class="book-price"><strong>{e(PRICE)}</strong> per {e(S['lesson_length'])} · {e(' · '.join(S['offer_notes']))}</p></div>
@@ -394,17 +396,70 @@ def reviews_section():
     return f'''<section class="reviews" id="testimonials" aria-labelledby="rev-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Reviews</p><h2 id="rev-title">From the court.</h2></div>
 <div class="rev-grid">{cards}</div>
-</div></section>
+{google_strip()}</div></section>
 '''
 
 
 def winter_section():
-    """Winter lessons: placeholder structure only, unpublished. Inside a <template> (never rendered or indexed)
-    and hidden. Not linked from the nav or sitemap. Fill in and move out of the template once details are decided."""
-    return ('<!-- Winter lessons: unpublished until the details are decided. Placeholder structure only. -->\n'
-            '<template id="winter-lessons-tpl"><section class="light winter" id="winter" aria-labelledby="winter-title" hidden>'
-            '<div class="wrap"><div class="sec-head"><p class="kicker"></p><h2 id="winter-title"></h2><p class="body"></p></div>'
-            '<ul class="winter-points"></ul></div></section></template>\n')
+    """Year-round & winter/indoor lessons note (home and /faq/). No indoor club partnerships or fees are claimed."""
+    w = S['winter']
+    pts = ''.join(f'<li>{TICK}{e(p)}</li>' for p in w['points'])
+    return f'''<section class="winter" id="winter" aria-labelledby="winter-title"><div class="wrap winter-grid">
+<div class="sec-head reveal"><p class="kicker">{e(w['kicker'])}</p><h2 id="winter-title">{e(w['title'])}</h2>
+<p class="body">{e(w['intro'])}</p></div>
+<div class="winter-copy reveal"><ul class="winter-points">{pts}</ul>
+<p class="more"><a class="btn optic" href="{u()}#request">{e(w['cta'])} {ARROW}</a></p></div>
+</div></section>
+'''
+
+
+SHIELD = ('<svg class="shield" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.6-7 9.8-4.1-2.2-7-5.5-7-9.8V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+          '<path d="M8.6 12.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def usta_badge():
+    t = S['usta']
+    return (f'<a class="usta-badge" href="{e(t["url"])}" target="_blank" rel="noopener">{SHIELD}'
+            f'<span><span class="ub-t">{e(t["name"])}</span>'
+            f'<span class="ub-s">USTA # {e(t["number"])} · Safe Play Approved through {e(t["approved_through"])}</span></span>'
+            f'<span class="sr">(opens Lucas\u2019s USTA coach profile in a new tab)</span></a>')
+
+
+def trust_row():
+    return f'<div class="trust-row">{usta_badge()}</div>\n'
+
+
+def photos_section():
+    p = S['coach_photos']
+    items = ''.join(
+        f'<li class="photo reveal"><figure><img src="{u(i["src"])}" alt="{e(i["alt"])}" width="{i["width"]}" height="{i["height"]}" '
+        f'loading="lazy" decoding="async" style="object-position:{e(i.get("position", "50% 50%"))}">'
+        f'<figcaption>{e(i["caption"])}</figcaption></figure></li>' for i in p['items'])
+    return f'''<section class="court-photos" id="on-the-court" aria-labelledby="court-title"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">{e(p['kicker'])}</p><h2 id="court-title">{e(p['title'])}</h2><p class="body">{e(p['intro'])}</p></div>
+<ul class="photo-grid">{items}</ul>
+</div></section>
+'''
+
+
+def google_strip():
+    g = S['google_reviews']
+    return f'''<div class="g-strip reveal">
+<div class="g-rate"><span class="g-score" aria-hidden="true">★★★★★</span>
+<span class="g-txt"><strong>{e(g['rating'])} ★ on Google</strong><span class="sr">Rated {e(g['rating'])} out of 5 stars on Google. </span><span class="g-sub">{e(g['text'])}</span></span></div>
+<a class="btn optic" href="{e(g['url'])}" target="_blank" rel="noopener">{e(g['button'])} {ARROW}<span class="sr"> (opens in a new tab)</span></a>
+</div>
+'''
+
+
+def hs_teaser():
+    h = S['hs_prep']
+    return f'''<section class="light hs-teaser" id="hs-prep" aria-labelledby="hs-title"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">{e(h['teaser_kicker'])}</p><h2 id="hs-title">{e(h['teaser_title'])}</h2>
+<p class="body">{e(h['teaser_text'])}</p>
+<p class="more"><a class="btn optic" href="{u('high-school-prep/')}">{e(h['teaser_cta'])} {ARROW}</a><a class="text-link" href="{u('ct-tennis-courts/')}">Public tennis courts guide {ARROW}</a></p></div>
+</div></section>
+'''
 
 
 def crumb_nav(items):
@@ -499,7 +554,7 @@ def towns_index():
 <section class="area"><div class="wrap area-grid">
 <div class="sec-head"><p class="kicker">Lesson area</p><h2>{NUM_WORDS.get(len(TOWNS), len(TOWNS))} towns, one hourly rate.</h2>
 <p class="body">Every lesson is {e(PRICE)} per {e(S['lesson_length'])}, 1-on-1, with flexible scheduling. Don\u2019t see your town? Type it in the request form.</p>
-<p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a></p></div>
+<p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a> <a class="text-link" href="{u('ct-tennis-courts/')}">Public tennis courts guide {ARROW}</a></p></div>
 <div class="area-box">{art.area_svg(TOWNS)}</div>
 </div></section>
 </main>
@@ -539,7 +594,7 @@ def about_page():
 <section class="stats about-stats" aria-labelledby="cred-title"><div class="wrap">
 <h2 id="cred-title" class="sr">Credentials</h2>
 <ul class="stat-row">{stat_items()}</ul>
-</div></section>
+{trust_row()}</div></section>
 <section class="light xp-sec" aria-labelledby="xp-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">{e(S['why_title'])}</p><h2 id="xp-title">Experience on court</h2><p class="body">{e(S['xp_intro'])}</p></div>
 <div class="xp-grid">{xp_cards()}</div>
@@ -571,7 +626,7 @@ def faq_page():
 <p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a></p></div>
 <div class="faq-list">{faq_items(S['faq'])}</div>
 </div></section>
-<section class="area near"><div class="wrap">
+{winter_section()}<section class="area near"><div class="wrap">
 <div class="sec-head"><p class="kicker">Where I teach</p><h2>Tennis lessons by town</h2></div>
 {town_chips()}
 </div></section>
@@ -667,15 +722,131 @@ def program_page():
     return head(title, desc, path, ld_extra=[crumbs(items), svc]) + body + foot()
 
 
+def hs_prep_page():
+    h = S['hs_prep']
+    path = 'high-school-prep/'
+    items = [('Home', ''), ('High school tryout prep', path)]
+    svc = {'@type': 'Service', '@id': BASE_URL + '/' + path + '#service', 'name': 'High school & junior tennis tryout prep',
+           'serviceType': 'Private tennis lessons', 'provider': {'@id': BIZ_ID},
+           'areaServed': [city(n) for n in h['towns']], 'offers': offer(), 'url': BASE_URL + '/' + path}
+    h1 = ' '.join(f'<span class="ln{" hi" if i == len(h["h1"]) - 1 else ""}">{e(x)}</span>' for i, x in enumerate(h['h1']))
+    who = ''.join(f'<p>{e(p)}</p>' for p in h['who'])
+    schools = ', '.join(h['towns'][:-1]) + ' and ' + h['towns'][-1]
+    focus = ''.join(f'<li class="step reveal"><span class="num">0{i + 1}</span><h3>{e(f["title"])}</h3><p>{e(f["text"])}</p></li>'
+                    for i, f in enumerate(h['focus']))
+    block = ''.join(f'<article class="xp reveal"><p class="tag">{e(x["tag"])}</p><h3>{e(x["title"])}</h3>'
+                    f'<ul>{"".join("<li>" + e(p) + "</li>" for p in x["points"])}</ul></article>' for x in h['block'])
+    tn = {x['name']: x for x in TOWNS}
+    chips = ''.join(f'<li><a href="{town_url(tn[n])}">{e(n)}<span class="sr">, CT tennis lessons</span></a></li>' for n in h['towns'])
+    card = f'''<aside class="price-card mini" aria-label="Lesson prices">
+<p class="pc-tag">Tryout prep</p>
+<p class="amount"><span class="cur">$</span>{e(S['price'])}</p>
+<p class="per">per {e(S['lesson_length'])}</p>
+<ul class="pc-list"><li>{TICK}1-on-1 private lessons</li><li>{TICK}{e(PROG['name'])}: {e(MMP_PRICE)}</li><li>{TICK}{e(PLUS['name'])}: {e(PLUS_PRICE)}</li></ul>
+<a class="btn optic block" href="{u()}#request">Request a lesson {ARROW}</a>
+</aside>'''
+    body = f'''<main id="main">
+{page_hero(h['eyebrow'], h1, h['lede'], items)}
+<section class="light town-sec"><div class="wrap town-grid">
+<div class="prose reveal"><h2 class="h2s">{e(h['who_title'])}</h2>{who}
+<div class="note"><h3>Packages</h3><p>Single lessons are {e(PRICE)} per {e(S['lesson_length'])}. Want a plan before tryouts? {e(PROG['name'])} is {e(PROG['lessons'])} lessons for {e(MMP_PRICE)}, and {e(PLUS['name'])} is {e(PLUS['lessons'])} lessons for {e(PLUS_PRICE)}. <a href="{u(MMP_URL)}">See what\u2019s included</a>.</p></div></div>
+{card}
+</div></section>
+<section class="how" aria-labelledby="focus-title"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">Focus</p><h2 id="focus-title">{e(h['focus_title'])}</h2></div>
+<ol class="steps">{focus}</ol>
+</div></section>
+<section class="light xp-sec" aria-labelledby="block-title"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">The plan</p><h2 id="block-title">{e(h['block_title'])}</h2></div>
+<div class="xp-grid">{block}</div>
+</div></section>
+<section class="area near"><div class="wrap">
+<div class="sec-head"><p class="kicker">Where I teach</p><h2>Lessons near your school</h2>
+<p class="body">Lessons are 1-on-1 at a local court arranged with you when you book, including {e(schools)}. {e(h['winter_note'])} <a class="text-link" href="{u('faq/')}#winter">Year-round lessons</a></p></div>
+<ul class="towns links">{chips}</ul>
+<p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a> <a class="text-link" href="{u('ct-tennis-courts/')}">Public tennis courts guide {ARROW}</a> <a class="text-link" href="{u('about/')}">About Lucas {ARROW}</a></p>
+</div></section>
+</main>
+'''
+    return head(h['title'], h['description'], path, ld_extra=[crumbs(items), svc]) + body + foot()
+
+
+def court_card(c):
+    facts = ''.join(f'<li>{e(x)}</li>' for x in c['facts'])
+    src = ', '.join(f'<a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["label"])}</a>' for s in c['sources'])
+    return (f'<article class="cg-card reveal"><h3>{e(c["name"])}</h3><p class="cg-addr">{e(c["address"])}</p>'
+            f'<ul>{facts}</ul><p class="cg-src">Source: {src}</p></article>')
+
+
+def courts_page():
+    path = 'ct-tennis-courts/'
+    title = f'Public Tennis Courts in Southbury, Newtown & Watertown | {S["name"]}'
+    desc = ('Public tennis courts in Southbury, Woodbury, Newtown and Watertown, CT, plus what Middlebury publishes: '
+            'addresses, details and official sources.')
+    items = [('Home', ''), ('Public tennis courts', path)]
+    when = datetime.date.fromisoformat(GUIDE['checked'])
+    checked = f'{when.strftime("%B")} {when.day}, {when.year}'
+    tn = {x['name']: x for x in TOWNS}
+    chips = ''.join(f'<li><a href="#{t["anchor"]}">{e(t["name"])}</a></li>' for t in GUIDE['towns'])
+    intro = ''.join(f'<p>{e(p)}</p>' for p in GUIDE['intro'])
+    secs = ''
+    places = []
+    for t in GUIDE['towns']:
+        cards = ''.join(court_card(c) for c in t['courts'])
+        for c in t['courts']:
+            places.append({'@type': 'Place', 'name': c['name'], 'address': {'@type': 'PostalAddress', 'streetAddress': c['address'].split(',')[0],
+                           'addressLocality': t['name'], 'addressRegion': 'CT', 'addressCountry': 'US'}})
+        note = ''
+        if t.get('note'):
+            srcs = ''.join(f' <a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["label"])}</a>' for s in t.get('sources', []))
+            note = f'<div class="note{" warn" if t.get("warn") else ""}"><p>{e(t["note"])}{(" Source:" + srcs) if srcs else ""}</p></div>'
+        grid = f'<div class="cg-courts">{cards}</div>' if cards else ''
+        secs += (f'<div class="cg-town" id="{t["anchor"]}"><h2 class="h2s">{e(t["name"])}, CT</h2><p class="cg-sum">{e(t["summary"])}</p>'
+                 f'{grid}{note}'
+                 f'<p class="more"><a class="text-link" href="{town_url(tn[t["name"]])}">Tennis lessons in {e(t["name"])} {ARROW}</a></p></div>')
+    lst = {'@type': 'ItemList', 'name': 'Public tennis courts in Southbury, Woodbury, Newtown and Watertown, CT',
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': p} for i, p in enumerate(places)]}
+    h1 = '<span class="ln">Public tennis</span> <span class="ln hi">courts.</span>'
+    lede = ('A local guide to public tennis courts in Southbury, Middlebury, Woodbury, Newtown and Watertown, CT, '
+            f'using only what each town publishes. Details checked on {checked}.')
+    body = f'''<main id="main">
+{page_hero('CT public courts guide', h1, lede, items)}
+<section class="light town-sec"><div class="wrap">
+<div class="prose reveal">{intro}</div>
+<ul class="towns links cg-jump" aria-label="Jump to a town">{chips}</ul>
+<div class="cg-list">{secs}</div>
+<p class="cg-checked">Details checked against official town pages on {checked}. Court rules and availability can change, so confirm with the town before you go.</p>
+</div></section>
+<section class="area near"><div class="wrap">
+<div class="sec-head"><p class="kicker">Lessons</p><h2>Book a lesson near these courts</h2>
+<p class="body">Lessons are {e(PRICE)} per {e(S['lesson_length'])}, 1-on-1, in Southbury, Middlebury, Woodbury, Newtown, Watertown and the rest of the lesson area. Your court is arranged with you when you book, because some town courts don\u2019t allow private lessons.</p></div>
+<p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a> <a class="text-link" href="{u('tennis-lessons/')}">All locations {ARROW}</a> <a class="text-link" href="{u('high-school-prep/')}">High school tryout prep {ARROW}</a></p>
+</div></section>
+</main>
+'''
+    return head(title, desc, path, ld_extra=[crumbs(items), lst]) + body + foot()
+
+
+def referral_callout():
+    r = S['referral']
+    return (f'<aside class="referral" aria-labelledby="ref-title"><p class="ref-tag">{e(r["tag"])}</p>'
+            f'<h2 id="ref-title">{e(r["title"])}</h2><p>{e(r["text"])}</p>'
+            f'<p class="ref-fine">{e(r["fine"])} Send them to <a href="{u()}#request">morematchpoints.com</a>.</p></aside>')
+
+
 SITEMAP_DEFAULT_LASTMOD = '2026-10-24'
+LASTMOD = {'': '2026-12-12', 'about/': '2026-12-12', 'faq/': '2026-12-12', 'tennis-lessons/': '2026-12-12',
+           'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12'}
 
 
 def sitemap_paths():
-    return [''] + ['tennis-lessons/'] + [f'tennis-lessons/{x["slug"]}/' for x in TOWNS] + ['mmp-program/', 'about/', 'faq/']
+    return [''] + ['tennis-lessons/'] + [f'tennis-lessons/{x["slug"]}/' for x in TOWNS] + ['mmp-program/', 'about/', 'faq/', 'high-school-prep/', 'ct-tennis-courts/']
 
 
 def lastmod_for(path):
     """Existing pages stay on 2026-10-24. New town pages may set lastmod in towns.json."""
+    if path in LASTMOD:
+        return LASTMOD[path]
     if path.startswith('tennis-lessons/') and path != 'tennis-lessons/':
         slug = path.split('/')[1]
         for x in TOWNS:
@@ -747,6 +918,7 @@ def clients_page():
 </div>
 <div class="clients-book" id="clients-book" hidden>
 <p class="lede">{e(intro)}</p>
+{referral_callout()}
 <div class="cal-inline" id="cal-inline" aria-label="Booking calendar"></div>
 <p class="clients-fallback">Having trouble with the calendar? <a href="{cal}" target="_blank" rel="noopener">Open directly on Cal.com</a></p>
 </div>
@@ -784,6 +956,8 @@ def outputs():
         'faq/index.html': faq_page(),
         'about/index.html': about_page(),
         'mmp-program/index.html': program_page(),
+        'high-school-prep/index.html': hs_prep_page(),
+        'ct-tennis-courts/index.html': courts_page(),
         'site.webmanifest': json.dumps({'name': S['name'], 'short_name': S['short_name'], 'start_url': u(), 'scope': u(),
                                         'display': 'browser', 'background_color': art.NAVY, 'theme_color': art.NAVY,
                                         'icons': [{'src': u('icon-192.png'), 'sizes': '192x192', 'type': 'image/png'},

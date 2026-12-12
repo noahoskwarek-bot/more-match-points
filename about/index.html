@@ -744,6 +744,70 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .top .brand .word{font-size:18px}
   .hdr-cta.btn.sm{padding:0 10px;font-size:13.5px}
 }
+/* trust badge (USTA Safe Play) */
+.trust-row{display:flex;justify-content:center;padding:0 0 30px}
+.usta-badge{display:inline-flex;align-items:center;gap:14px;min-height:56px;max-width:100%;padding:10px 20px 10px 12px;border:1px solid rgba(215,242,5,.45);border-radius:20px;background:linear-gradient(160deg,var(--navy2),var(--navy));text-decoration:none;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.usta-badge:hover{border-color:var(--optic);box-shadow:0 12px 30px -16px rgba(215,242,5,.55);transform:translateY(-1px)}
+.usta-badge .shield{width:38px;height:38px;flex:none;color:var(--navy);background:var(--optic);border-radius:50%;padding:8px}
+.usta-badge .ub-t{display:block;font-weight:800;font-size:15px;line-height:1.25}
+.usta-badge .ub-s{display:block;margin-top:2px;color:var(--mut-d);font-size:13px;line-height:1.35}
+.about-stats .trust-row{padding-top:4px}
+/* on the court photos */
+.court-photos{background:var(--navy);border-top:1px solid var(--hair-d)}
+.photo-grid{display:grid;gap:14px}
+.photo figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--hair-d);background:var(--navy2)}
+.photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.photo figcaption{position:absolute;left:14px;bottom:14px;background:var(--optic);color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+@media (min-width:700px){.photo-grid{grid-template-columns:repeat(3,1fr)}.photo img{aspect-ratio:4/5}}
+/* Google reviews strip */
+.g-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:16px;padding:22px 24px;border:1px solid rgba(215,242,5,.4);border-radius:var(--r);background:linear-gradient(160deg,var(--navy2),var(--navy))}
+.g-rate{display:flex;align-items:center;gap:16px}
+.g-score{font-size:1.5rem;line-height:1;color:var(--optic);letter-spacing:.14em;white-space:nowrap}
+.g-txt strong{display:block;font-size:1.15rem;line-height:1.25}
+.g-sub{display:block;margin-top:4px;color:var(--mut-d);font-size:14.5px;max-width:30em}
+@media (max-width:699px){.g-strip .btn{width:100%}}
+/* year-round & winter/indoor */
+.winter{background:var(--navy2);border-top:1px solid var(--hair-d);border-bottom:1px solid var(--hair-d);padding:64px 0}
+.winter-grid{display:grid;gap:10px;align-items:center}
+.winter .sec-head h2{font-size:clamp(2rem,8vw,3.4rem)}
+.winter-points li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--hair-d);font-weight:600}
+.winter-points li:first-child{border-top:1px solid var(--hair-d)}
+.winter-points .tick{margin-top:1px}
+@media (min-width:980px){.winter{padding:90px 0}.winter-grid{grid-template-columns:1fr 1fr;gap:60px}.winter .sec-head{margin-bottom:0}}
+/* high school prep teaser */
+.hs-teaser{padding:64px 0}
+.hs-teaser .sec-head{margin-bottom:0}
+.hs-teaser .more .btn{margin-right:6px}
+/* public courts guide */
+.cg-jump{margin:26px 0 8px}
+.light .towns.links a{border-color:var(--hair-l);color:var(--ink)}
+.light .towns.links a:hover{background:var(--navy);border-color:var(--navy);color:var(--optic)}
+.cg-town{margin-top:52px;scroll-margin-top:84px}
+.cg-town:first-child{margin-top:0}
+.cg-list{margin-top:34px}
+.cg-sum{font-size:1.05rem;color:#1f2740;max-width:40em;margin-bottom:18px}
+.cg-courts{display:grid;gap:14px}
+.cg-card{position:relative;overflow:hidden;background:var(--white);border:1px solid var(--hair-l);border-radius:var(--r);padding:26px 24px}
+.cg-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--navy)}
+.cg-card h3{font-family:var(--disp);text-transform:uppercase;font-size:1.8rem;line-height:1;letter-spacing:.01em}
+.cg-addr{margin-top:10px;font-weight:700;color:var(--mut-l);font-size:15px}
+.cg-card ul{margin-top:12px}
+.cg-card li{position:relative;padding-left:20px;margin-top:8px;font-size:15.5px;line-height:1.5}
+.cg-card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--court)}
+.cg-src{margin-top:14px;font-size:13.5px;color:var(--mut-l)}
+.cg-src a,.note p a,.prose .note a{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:3px}
+.cg-town .note{margin-top:16px}
+.note.warn{border-left-color:var(--clay)}
+.cg-checked{margin-top:46px;font-size:14px;color:var(--mut-l);max-width:40em}
+@media (min-width:700px){.cg-courts{grid-template-columns:1fr 1fr}}
+/* referral perk (/clients/ unlocked view) */
+.referral{max-width:760px;margin-top:26px;padding:24px 24px 22px;border:1px solid rgba(215,242,5,.45);border-left:5px solid var(--optic);border-radius:var(--r);background:linear-gradient(160deg,var(--navy2),var(--navy))}
+.ref-tag{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--optic)}
+.referral h2{margin-top:10px;font-family:var(--disp);text-transform:uppercase;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.02;letter-spacing:.01em}
+.referral p+p,.referral h2+p{margin-top:10px;color:#dfe4f1}
+.referral .ref-fine{font-size:14.5px;color:var(--mut-d)}
+.referral a{color:var(--optic);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:699px){.g-rate{flex-direction:column;align-items:flex-start;gap:8px}}
 </style>
 </head>
 <body>
@@ -765,6 +829,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 <section class="stats about-stats" aria-labelledby="cred-title"><div class="wrap">
 <h2 id="cred-title" class="sr">Credentials</h2>
 <ul class="stat-row"><li class="stat reveal"><span class="big">#1</span><span class="lbl">Singles</span><span class="sub">Former #1 Singles, Pomperaug High School Varsity</span></li><li class="stat reveal"><span class="big">SWC</span><span class="lbl">Champion</span><span class="sub">SWC Tournament Champion &amp; undefeated season</span></li><li class="stat reveal"><span class="big">Top 30</span><span class="lbl">USTA CT</span><span class="sub">Top 30 USTA ranking in Connecticut</span></li><li class="stat reveal"><span class="big">PTR</span><span class="lbl">Certified</span><span class="sub">PTR Certified Tennis Instructor</span></li></ul>
+<div class="trust-row"><a class="usta-badge" href="https://www.usta.com/tennis-coaches/lucas-oskwarek-2018385769" target="_blank" rel="noopener"><svg class="shield" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.6-7 9.8-4.1-2.2-7-5.5-7-9.8V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 12.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="ub-t">USTA Safe Play Approved Coach</span><span class="ub-s">USTA # 2018385769 · Safe Play Approved through Jul 29, 2027</span></span><span class="sr">(opens Lucas’s USTA coach profile in a new tab)</span></a></div>
 </div></section>
 <section class="light xp-sec" aria-labelledby="xp-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Why train with Lucas?</p><h2 id="xp-title">Experience on court</h2><p class="body">From beginner tennis lessons to high school and USTA match prep, this is the experience behind every lesson.</p></div>
@@ -780,7 +845,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 <div class="foot-brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50.0" cy="50.0" r="46.0" fill="#d7f205"/><g fill="none" stroke="#0a1128" stroke-width="6.00" stroke-linecap="round" opacity=".85"><path d="M17.0 20.0C40.0 36.0 40.0 64.0 17.0 80.0"/><path d="M83.0 20.0C60.0 36.0 60.0 64.0 83.0 80.0"/></g></svg><div><p class="word">More Match Points</p><p>Private tennis lessons with Lucas Oskwarek, PTR Certified</p></div></div>
 <p class="foot-area">Private tennis lessons · Serving 19 towns across Connecticut</p>
 <nav class="foot-towns" aria-label="Tennis lessons by town"><p class="foot-h"><a href="/tennis-lessons/">Locations</a></p><ul><li><a href="/tennis-lessons/beacon-falls-ct/">Beacon Falls</a></li><li><a href="/tennis-lessons/bethel-ct/">Bethel</a></li><li><a href="/tennis-lessons/bethlehem-ct/">Bethlehem</a></li><li><a href="/tennis-lessons/brookfield-ct/">Brookfield</a></li><li><a href="/tennis-lessons/cheshire-ct/">Cheshire</a></li><li><a href="/tennis-lessons/danbury-ct/">Danbury</a></li><li><a href="/tennis-lessons/middlebury-ct/">Middlebury</a></li><li><a href="/tennis-lessons/monroe-ct/">Monroe</a></li><li><a href="/tennis-lessons/naugatuck-ct/">Naugatuck</a></li><li><a href="/tennis-lessons/newtown-ct/">Newtown</a></li><li><a href="/tennis-lessons/oxford-ct/">Oxford</a></li><li><a href="/tennis-lessons/prospect-ct/">Prospect</a></li><li><a href="/tennis-lessons/redding-ct/">Redding</a></li><li><a href="/tennis-lessons/roxbury-ct/">Roxbury</a></li><li><a href="/tennis-lessons/southbury-ct/">Southbury</a></li><li><a href="/tennis-lessons/waterbury-ct/">Waterbury</a></li><li><a href="/tennis-lessons/watertown-ct/">Watertown</a></li><li><a href="/tennis-lessons/wolcott-ct/">Wolcott</a></li><li><a href="/tennis-lessons/woodbury-ct/">Woodbury</a></li></ul></nav>
-<p class="foot-links"><a href="/mmp-program/">MMP Program</a><a href="/about/">About Lucas</a><a href="/faq/">FAQ</a><a href="/tennis-lessons/">All locations</a><a href="/clients/">🔒 Client Booking</a></p>
+<p class="foot-links"><a href="/mmp-program/">MMP Program</a><a href="/about/">About Lucas</a><a href="/faq/">FAQ</a><a href="/tennis-lessons/">All locations</a><a href="/high-school-prep/">High School Prep</a><a href="/ct-tennis-courts/">Public Courts Guide</a><a href="/clients/">🔒 Client Booking</a></p>
 <p><a class="foot-cta" href="/#request">Request a lesson <svg class="arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 <p class="fine">© 2026 More Match Points</p>
 </div></footer>

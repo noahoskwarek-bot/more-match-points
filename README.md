@@ -89,9 +89,18 @@ Only add a real review from a real student or parent, with their permission to p
 Use first name + last initial or initials (whatever they agreed to), their actual words, and the date they gave it. Never write or edit a review yourself. Then rebuild.
 A "Students say" section appears above the FAQ. No star ratings or review schema are added, because Google ignores self-published reviews for local businesses.
 
-## Winter lessons (unpublished)
+## Trust badge, photos, Google strip, winter note, referral (site.json)
 
-`winter_section()` in `build.py` writes an empty placeholder inside a `<template>` with `hidden`, so nothing renders or gets indexed. It isn't in the nav or sitemap. Once the details are decided, fill in the copy and move the section out of the template.
+- **USTA badge** (`usta`): shown under the credentials strip on the home page and on /about/. Update `approved_through` when USTA renews Safe Play.
+- **On the court photos** (`coach_photos`): three real photos (900x1125, progressive JPEG, EXIF stripped, about 120 KB each) in `images/coaching-*.jpg`; `alt` must describe what is actually in each photo. `images/lucas-action.jpg` is the hero photo and is not touched.
+- **Google strip** (`google_reviews`): a rating line and a "Leave a Google Review" button inside the Reviews section. No quotes or review counts, and no rating schema.
+- **Year-round & winter/indoor note** (`winter`): home page and /faq/. Don't add indoor club names or court fees until they are verified.
+- **Referral perk** (`referral`): inside the unlocked view of /clients/.
+
+## New pages
+
+- `/high-school-prep/` (`hs_prep` in site.json) and `/ct-tennis-courts/` (`court_guide` in towns.json). Both are in the sitemap and linked from the footer; the home page links to both and /tennis-lessons/ links to the courts guide.
+- Courts guide rule: list only a court, address or count that an official town page states, with its source link on the page (`sources`). Say nothing about lighting or court counts unless the town page does. Update `checked` when the details are re-verified.
 
 ## Design
 

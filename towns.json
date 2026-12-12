@@ -14,7 +14,7 @@
         "Lessons are held at a local public court that you agree on when you book, so no club membership is needed. Pick your skill level and the times that suit you on the request form, and Lucas will get back to you to confirm the court and the time."
       ],
       "courts": null,
-      "_court_sources": "Not verified on an official Middlebury page this session (middleburyct.gov Parks & Recreation page lists no courts), so the copy stays general.",
+      "_court_sources": "Not verified on an official Middlebury page (middleburyct.gov Parks & Recreation page 1282 and the facility-use form list no courts; rechecked 2026-12-12), so the copy stays general. Third-party listings mention Ledgewood Memorial Park and Middlebury Recreation Area but are not official, so they are not used.",
       "map": [
         285,
         150
@@ -433,5 +433,171 @@
         42
       ]
     }
-  ]
+  ],
+  "court_guide": {
+    "checked": "2026-12-12",
+    "intro": [
+      "Public court rules differ from town to town: some courts are reserved through the parks department, some are for residents only, and some don’t allow private lessons. This guide only lists what each town publishes on its official pages.",
+      "Court counts and lighting appear only where a town page states them. If a detail isn’t here, the town doesn’t publish it, so check with the parks department before you go."
+    ],
+    "towns": [
+      {
+        "slug": "southbury-ct",
+        "name": "Southbury",
+        "anchor": "southbury",
+        "summary": "Southbury Parks & Recreation assigns its tennis courts by reservation and permit.",
+        "courts": [
+          {
+            "name": "Ballantine Park",
+            "address": "611 Old Field Road, Southbury, CT 06488",
+            "facts": [
+              "3 tennis courts, per the town’s athletic facilities page.",
+              "Court 3 is listed with pickleball lines.",
+              "Courts are reserved through the town’s online reservation system."
+            ],
+            "sources": [
+              {
+                "label": "Southbury athletic facilities",
+                "url": "https://www.southbury-ct.org/athleticfacilities"
+              },
+              {
+                "label": "Southbury reservation list",
+                "url": "https://southburyct.myrec.com/info/facilities/"
+              }
+            ]
+          },
+          {
+            "name": "Community Park",
+            "address": "200 Community House Road, Southbury, CT 06488",
+            "facts": [
+              "Tennis courts are listed on the town’s online reservation system.",
+              "The town’s athletic facilities page doesn’t list tennis courts here, so confirm with Parks & Recreation before you go."
+            ],
+            "sources": [
+              {
+                "label": "Southbury reservation list",
+                "url": "https://southburyct.myrec.com/info/facilities/"
+              },
+              {
+                "label": "Southbury court rules",
+                "url": "https://www.southbury-ct.org/filestorage/20556/20567/20588/21847/22835/southbury_tennis_and_basketball_court_usage_form.pdf"
+              }
+            ]
+          }
+        ],
+        "note": "Southbury’s court rules say its parks close at dusk."
+      },
+      {
+        "slug": "middlebury-ct",
+        "name": "Middlebury",
+        "anchor": "middlebury",
+        "summary": "Middlebury’s official Parks & Recreation page doesn’t publish a list of public tennis courts, so none are named here.",
+        "courts": [],
+        "note": "Lessons in Middlebury still happen: your court is arranged with you when you book. To ask about town courts, contact Middlebury Parks & Recreation at Shepardson Community Center, 1172 Whittemore Road, Middlebury, CT 06762.",
+        "sources": [
+          {
+            "label": "Middlebury Parks & Recreation",
+            "url": "https://www.middleburyct.gov/1282/Parks-Recreation"
+          }
+        ]
+      },
+      {
+        "slug": "woodbury-ct",
+        "name": "Woodbury",
+        "anchor": "woodbury",
+        "summary": "Woodbury Parks & Recreation lists one tennis facility.",
+        "courts": [
+          {
+            "name": "Woodbury Middle School tennis courts",
+            "address": "67 Washington Avenue, Woodbury, CT 06798",
+            "facts": [
+              "Listed on the Woodbury Parks & Recreation facility list, status Open on December 12, 2026.",
+              "The town’s page doesn’t state the number of courts or whether they are lit."
+            ],
+            "sources": [
+              {
+                "label": "Woodbury facility list",
+                "url": "https://woodburyct.myrec.com/info/facilities/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "newtown-ct",
+        "name": "Newtown",
+        "anchor": "newtown",
+        "summary": "Newtown has two town parks with tennis courts, but they don’t allow private lessons.",
+        "courts": [
+          {
+            "name": "Dickinson Memorial Park",
+            "address": "Elm Drive at Brushy Hill Road, Newtown, CT",
+            "facts": [
+              "5 tennis courts, 3 of them lined for pickleball.",
+              "Open to Newtown residents only, 8 AM to sundown.",
+              "Court time is first come, first served."
+            ],
+            "sources": [
+              {
+                "label": "Newtown parks information",
+                "url": "https://www.newtown-ct.gov/parks-recreation/pages/parks-information-bicycle-playground-and-tennispickleball-court-etiquette"
+              },
+              {
+                "label": "Dickinson Park",
+                "url": "https://www.newtown-ct.gov/parks-recreation/pages/dickinson-park"
+              }
+            ]
+          },
+          {
+            "name": "Treadwell Memorial Park",
+            "address": "47 Philo Curtis Road, Sandy Hook, CT",
+            "facts": [
+              "4 tennis courts and a pickleball court.",
+              "Open 8 AM to sundown.",
+              "Court time is first come, first served."
+            ],
+            "sources": [
+              {
+                "label": "Newtown parks information",
+                "url": "https://www.newtown-ct.gov/parks-recreation/pages/parks-information-bicycle-playground-and-tennispickleball-court-etiquette"
+              },
+              {
+                "label": "Treadwell Park",
+                "url": "https://www.newtown-ct.gov/parks-recreation/pages/treadwell-park"
+              }
+            ]
+          }
+        ],
+        "note": "Newtown’s rule for both parks: no private tennis lessons; lessons are by Parks & Recreation personnel only. Lucas doesn’t teach private lessons at these courts, so a Newtown lesson is arranged at another court when you book. The town also takes the nets down around November 11 and puts them back up around April 15, weather permitting.",
+        "warn": true
+      },
+      {
+        "slug": "watertown-ct",
+        "name": "Watertown",
+        "anchor": "watertown",
+        "summary": "Watertown’s public tennis courts are at Crestbrook Park.",
+        "courts": [
+          {
+            "name": "Crestbrook Park tennis courts",
+            "address": "834 Northfield Road, Watertown, CT 06795",
+            "facts": [
+              "4 public tennis courts, also lined for pickleball.",
+              "Listed on Watertown’s online reservation system.",
+              "Residents who want a specific time can reserve through the Watertown Recreation Department."
+            ],
+            "sources": [
+              {
+                "label": "Crestbrook Park facilities",
+                "url": "https://crestbrookpark.com/facilities/"
+              },
+              {
+                "label": "Watertown reservation list",
+                "url": "https://watertownct.myrec.com/info/facilities/default.aspx"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

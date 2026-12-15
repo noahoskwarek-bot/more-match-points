@@ -75,7 +75,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
         for src in ('index.html', 'faq/index.html'):
             if 'href="/lucs-tennis-bag/"' not in open(os.path.join(ROOT, src), encoding='utf-8').read(): errors.append(f'{src}: contextual link to /lucs-tennis-bag/ missing')
         nav = re.search(r'<nav class="nav".*?</nav>', h, re.S)
-        if nav and 'lucs-tennis-bag' in nav.group(0): errors.append(f'{rel}: page is in the nav')
+        if nav and 'lucs-tennis-bag' not in nav.group(0): errors.append(f'{rel}: missing from the About menu')
         print(f'{rel:32} {"noindex, nofollow; not in sitemap" if hidden else "index, follow; in sitemap"} (lucs_bag.noindex={str(hidden).lower()})')
         continue
     h = open(path, encoding='utf-8').read()

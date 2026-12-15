@@ -207,7 +207,7 @@ def dropdown(key, label, href, links):
 
 def nav(path=''):
     locs = [(f'{x["name"]}, CT', town_url(x)) for x in TOWNS] + [('All locations', u('tennis-lessons/'))]
-    about = [('About Lucas', u('about/')), ('FAQ', u('faq/'))]
+    about = [('About Lucas', u('about/')), ('Luc\u2019s Bag', u(LB_PATH)), ('FAQ', u('faq/'))]
     revs = [r for r in S.get('reviews', []) if r.get('text') and r.get('name')]
     tes = ''
     if revs:
@@ -232,7 +232,7 @@ def foot(sticky=True, sticky_href=None, sticky_label='Request a lesson'):
 <div class="foot-brand">{mark()}<div><p class="word">{e(S['name'])}</p><p>{e(S['footer_line'])}</p></div></div>
 <p class="foot-area">Private tennis lessons · {e(AREAS)}</p>
 <nav class="foot-towns" aria-label="Tennis lessons by town"><p class="foot-h"><a href="{u('tennis-lessons/')}">Locations</a></p><ul>{''.join(f'<li><a href="{u("tennis-lessons/" + x["slug"] + "/")}">{e(x["name"])}</a></li>' for x in TOWNS)}</ul></nav>
-<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('high-school-prep/')}">High School Prep</a><a href="{u('ct-tennis-courts/')}">Public Courts Guide</a><a href="{u('charleston/')}">Charleston, SC Visits</a><a href="{u('clients/')}">🔒 Client Booking</a></p>
+<p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u(LB_PATH)}">Luc’s Bag</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('high-school-prep/')}">High School Prep</a><a href="{u('ct-tennis-courts/')}">Public Courts Guide</a><a href="{u('charleston/')}">Charleston, SC Visits</a><a href="{u('clients/')}">🔒 Client Booking</a></p>
 <p><a class="foot-cta" href="{u()}#request">Request a lesson {ARROW}</a></p>
 <p class="fine">© {year} {e(S['name'])}</p>
 </div></footer>

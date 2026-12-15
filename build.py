@@ -606,6 +606,7 @@ def about_page():
 <section class="light xp-sec" aria-labelledby="xp-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">{e(S['why_title'])}</p><h2 id="xp-title">Experience on court</h2><p class="body">{e(S['xp_intro'])}</p></div>
 <div class="xp-grid">{xp_cards()}</div>
+<p class="more lucs-bag-link">Curious what Lucas plays with on court? <a class="text-link" href="{u(LB_PATH)}">See Luc\u2019s tennis bag {ARROW}</a></p>
 </div></section>
 <section class="area near"><div class="wrap">
 <div class="sec-head"><p class="kicker">Lessons</p><h2>Train with Lucas</h2>
@@ -844,7 +845,7 @@ def referral_callout():
 
 
 SITEMAP_DEFAULT_LASTMOD = '2026-10-24'
-LASTMOD = {'': '2026-12-12', 'about/': '2026-12-12', 'faq/': '2026-12-12', 'tennis-lessons/': '2026-12-12',
+LASTMOD = {'': '2026-12-12', 'about/': '2026-12-15', 'faq/': '2026-12-12', 'tennis-lessons/': '2026-12-12',
            'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12', 'charleston/': '2026-12-12', 'lucs-tennis-bag/': '2026-12-15'}
 
 

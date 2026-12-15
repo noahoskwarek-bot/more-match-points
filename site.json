@@ -431,5 +431,97 @@
     "cal_link": "morematchpoints/charleston",
     "form_subject": "Next SC Trip Waitlist \u2014 More Match Points",
     "_help": "Visiting-coach page /charleston/. price = SC visiting lesson price in whole dollars (separate from the CT lesson price). cal_link = Cal.com event used by the inline embed and direct link. form_subject = _subject on the waitlist form, which posts to the same Formspree form_endpoint as lesson requests."
+  },
+  "amazon_tag": "",
+    "show_amazon": false,
+    "tw_affiliate_id": "",
+    "_affiliate_help": "Affiliate IDs for /lucs-tennis-bag/. tw_affiliate_id: when set, it is appended to every Tennis Warehouse link as the query param 'aff' (PLACEHOLDER name: Tennis Warehouse does not publish its affiliate link format, and its affiliate applications are paused; confirm the real param with TW before going live). amazon_tag and show_amazon are unused for now: the page shows Tennis Warehouse links only.",
+    "lucs_bag": {
+      "noindex": true,
+      "_help": "Luc's Bag gear page /lucs-tennis-bag/. noindex=true: page gets <meta robots noindex, nofollow> and stays OUT of sitemap.xml (and out of the nav). To go live: set noindex to false, run python3 build.py; the page becomes index, follow and is added to the sitemap. Models are placeholders until confirmed. tw_search = Tennis Warehouse search term used for the Shop button (tw_url = optional direct TW product page, used instead when set).",
+      "title": "Luc Oskwarek's Tennis Bag: What a Tennis Coach Uses",
+      "description": "Luc Oskwarek's tennis bag: the shoes, racquet, balls, bottle, bag and apparel a tennis coach uses, with a Tennis Warehouse link for each item.",
+      "eyebrow": "Luc's Bag",
+      "lede": "A look inside Luc Oskwarek's tennis bag: the gear a tennis coach uses on court, from shoes and racquet to balls, bottle, bag and apparel. Models are being confirmed and will be listed here soon.",
+      "disclosure": "Some links are Tennis Warehouse affiliate links, so I may earn a commission at no cost to you.",
+      "why_placeholder": "[TBD]",
+      "shop_label": "Shop at Tennis Warehouse",
+      "items": [
+        {
+          "id": "shoes",
+          "heading": "ASICS [Model TBD] Tennis Shoes",
+          "name": "ASICS [Model TBD] tennis shoes",
+          "brand": "ASICS",
+          "tw_search": "ASICS tennis shoes"
+        },
+        {
+          "id": "racquet",
+          "heading": "Tecnifibre [Model TBD] Racquet",
+          "name": "Tecnifibre [Model TBD] racquet",
+          "brand": "Tecnifibre",
+          "tw_search": "Tecnifibre racquet"
+        },
+        {
+          "id": "balls",
+          "heading": "Wilson [Model TBD] US Open Tennis Balls",
+          "name": "Wilson [Model TBD] US Open tennis balls",
+          "brand": "Wilson",
+          "tw_search": "Wilson US Open tennis balls"
+        },
+        {
+          "id": "bottle",
+          "heading": "Australian Open Water Bottle [Brand & Model TBD]",
+          "name": "Australian Open water bottle [Brand & Model TBD]",
+          "brand": "[Brand TBD]",
+          "tw_search": "Australian Open water bottle"
+        },
+        {
+          "id": "bag",
+          "heading": "Federer Bag [Brand & Model TBD]",
+          "name": "Federer bag [Brand & Model TBD]",
+          "brand": "[Brand TBD]",
+          "tw_search": "Federer tennis bag"
+        },
+        {
+          "id": "alcaraz-shirt",
+          "heading": "Alcaraz Shirt [Brand & Model TBD]",
+          "name": "Alcaraz shirt [Brand & Model TBD]",
+          "brand": "[Brand TBD]",
+          "tw_search": "Alcaraz shirt"
+        },
+        {
+          "id": "sinner-shirt",
+          "heading": "Sinner Shirt [Brand & Model TBD]",
+          "name": "Sinner shirt [Brand & Model TBD]",
+          "brand": "[Brand TBD]",
+          "tw_search": "Sinner shirt"
+        },
+        {
+          "id": "apparel",
+          "heading": "Nike Tennis Apparel [Model TBD]",
+          "name": "Nike tennis apparel [Model TBD]",
+          "brand": "Nike",
+          "tw_search": "Nike tennis apparel"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What racquet does Luc use?",
+          "a": "Luc uses a Tecnifibre [Model TBD] racquet. The exact model will be listed here once it is confirmed."
+        },
+        {
+          "q": "What tennis shoes does Luc wear?",
+          "a": "Luc wears ASICS [Model TBD] tennis shoes."
+        },
+        {
+          "q": "What tennis balls does Luc use?",
+          "a": "Luc uses Wilson [Model TBD] US Open tennis balls."
+        },
+        {
+          "q": "What is in Luc Oskwarek's tennis bag?",
+          "a": "ASICS tennis shoes, a Tecnifibre racquet, Wilson US Open tennis balls, an Australian Open water bottle, a Federer bag, Alcaraz and Sinner shirts, and Nike tennis apparel. Exact models are being confirmed."
+        }
+      ],
+      "link_text": "See Luc's tennis bag"
+    }
   }
-}

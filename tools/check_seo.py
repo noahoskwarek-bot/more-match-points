@@ -33,6 +33,51 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
         if 'id="cal-inline"' not in h or 'morematchpoints/private-lesson' not in h: errors.append(f'{rel}: Cal.com embed missing')
         print(f'{rel:32} unlisted (noindex, nofollow; not in sitemap)')
         continue
+    if rel.startswith('lucs-tennis-bag'):
+        # Luc's Bag gear page: one switch, site.json lucs_bag.noindex.
+        #   true  -> must be noindex, nofollow and NOT in the sitemap
+        #   false -> must be index, follow and IN the sitemap
+        h = open(path, encoding='utf-8').read()
+        url = base + '/' + rel
+        hidden = bool(S.get('lucs_bag', {}).get('noindex', True))
+        if hidden:
+            if '<meta name="robots" content="noindex, nofollow">' not in h: errors.append(f'{rel}: missing noindex, nofollow while lucs_bag.noindex is true')
+            if url in sitemap: errors.append(f'{rel}: noindex page is in sitemap')
+        else:
+            if '<meta name="robots" content="index, follow">' not in h: errors.append(f'{rel}: missing index, follow while lucs_bag.noindex is false')
+            if url not in sitemap: errors.append(f'{rel}: live page is not in sitemap')
+        if h.count('<h1') != 1: errors.append(f'{rel}: {h.count("<h1")} h1')
+        types = set()
+        for ld_ in re.findall(r'<script type="application/ld\+json">(.*?)<\/script>', h, re.S):
+            try:
+                data = json.loads(ld_)
+            except Exception as ex:
+                errors.append(f'{rel}: JSON-LD parse error {ex}'); continue
+            def _t(n):
+                if isinstance(n.get('@type'), str): types.add(n['@type'])
+                for b in ('review', 'aggregateRating'):
+                    if b in n: errors.append(f'{rel}: schema has {b}')
+                # Products must not carry invented prices/offers (the site-wide business Offer keeps its lesson price).
+                if n.get('@type') == 'Product':
+                    for b in ('offers', 'price'):
+                        if b in n: errors.append(f'{rel}: Product schema has {b}')
+            walk(data, _t)
+        for t_ in ('ItemList', 'Product', 'FAQPage'):
+            if t_ not in types: errors.append(f'{rel}: missing schema {t_}')
+        markup = h.split('</style>', 1)[-1]
+        if 'amazon' in markup.lower(): errors.append(f'{rel}: Amazon reference on page')
+        shops = re.findall(r'<a class="btn optic" href="(https://www\.tennis-warehouse\.com/[^"]*)"([^>]*)>', markup)
+        if len(shops) != len(S['lucs_bag']['items']): errors.append(f'{rel}: {len(shops)} Tennis Warehouse buttons for {len(S["lucs_bag"]["items"])} items')
+        for href, attrs in shops:
+            if 'rel="sponsored nofollow"' not in attrs or 'target="_blank"' not in attrs: errors.append(f'{rel}: shop button missing rel/target: {href}')
+        if S['lucs_bag']['disclosure'] not in html.unescape(h): errors.append(f'{rel}: affiliate disclosure missing')
+        if re.search(r'\bNoah\b', html.unescape(h)): errors.append(f'{rel}: personal name "Noah" on page')
+        for src in ('index.html', 'faq/index.html'):
+            if 'href="/lucs-tennis-bag/"' not in open(os.path.join(ROOT, src), encoding='utf-8').read(): errors.append(f'{src}: contextual link to /lucs-tennis-bag/ missing')
+        nav = re.search(r'<nav class="nav".*?</nav>', h, re.S)
+        if nav and 'lucs-tennis-bag' in nav.group(0): errors.append(f'{rel}: page is in the nav')
+        print(f'{rel:32} {"noindex, nofollow; not in sitemap" if hidden else "index, follow; in sitemap"} (lucs_bag.noindex={str(hidden).lower()})')
+        continue
     h = open(path, encoding='utf-8').read()
     url = base + '/' + rel
     t = html.unescape(re.search(r'<title>(.*?)</title>', h).group(1))

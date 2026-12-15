@@ -326,7 +326,7 @@ def index():
 <p class="more"><a class="text-link" href="{u('tennis-lessons/')}">All locations {ARROW}</a></p></div>
 <div class="area-box reveal">{art.area_svg(TOWNS)}</div>
 </div></section>
-{hs_teaser()}{reviews_section()}{winter_section()}{faq_block()}<section class="book" id="request" aria-labelledby="book-title" tabindex="-1"><div class="wrap book-grid">
+{hs_teaser()}{reviews_section()}{winter_section()}{faq_block()}{lucs_bag_home()}<section class="book" id="request" aria-labelledby="book-title" tabindex="-1"><div class="wrap book-grid">
 <div class="sec-head"><p class="kicker">Book</p><h2 id="book-title">{e(S['book_title'])}</h2>
 <p class="body">{e(S['book_text'])}</p>
 <p class="book-price"><strong>{e(PRICE)}</strong> per {e(S['lesson_length'])} · {e(' · '.join(S['offer_notes']))}</p></div>
@@ -350,6 +350,14 @@ def town_chips(exclude=None):
 def faq_items(items):
     return ''.join(f'<details class="qa"><summary><span>{e(f["q"])}</span><span class="pm" aria-hidden="true"></span></summary>'
                    f'<div class="ans"><p>{e(f["a"])}</p></div></details>' for f in items)
+
+
+def lucs_bag_home():
+    """Homepage contextual link to /lucs-tennis-bag/, right after the home FAQ (which includes "What should I bring?")."""
+    return f'''<section class="lb-home" id="lucs-bag" aria-label="Luc's Bag"><div class="wrap">
+{lucs_bag_link('lb-home-line')}
+</div></section>
+'''
 
 
 def faq_block():
@@ -624,7 +632,8 @@ def faq_page():
 <div class="sec-head"><p class="kicker">Still wondering?</p><h2>Ask in your request.</h2>
 <p class="body">Anything not covered here can go in the message box on the lesson request form.</p>
 <p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a></p></div>
-<div class="faq-list">{faq_items(S['faq'])}</div>
+<div><div class="faq-list">{faq_items(S['faq'])}</div>
+{lucs_bag_link()}</div>
 </div></section>
 {winter_section()}<section class="area near"><div class="wrap">
 <div class="sec-head"><p class="kicker">Where I teach</p><h2>Tennis lessons by town</h2></div>
@@ -836,11 +845,11 @@ def referral_callout():
 
 SITEMAP_DEFAULT_LASTMOD = '2026-10-24'
 LASTMOD = {'': '2026-12-12', 'about/': '2026-12-12', 'faq/': '2026-12-12', 'tennis-lessons/': '2026-12-12',
-           'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12', 'charleston/': '2026-12-12'}
+           'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12', 'charleston/': '2026-12-12', 'lucs-tennis-bag/': '2026-12-15'}
 
 
 def sitemap_paths():
-    return [''] + ['tennis-lessons/'] + [f'tennis-lessons/{x["slug"]}/' for x in TOWNS] + ['mmp-program/', 'about/', 'faq/', 'high-school-prep/', 'ct-tennis-courts/', 'charleston/']
+    return [''] + ['tennis-lessons/'] + [f'tennis-lessons/{x["slug"]}/' for x in TOWNS] + ['mmp-program/', 'about/', 'faq/', 'high-school-prep/', 'ct-tennis-courts/', 'charleston/'] + ([] if lucs_bag_noindex() else [LB_PATH])
 
 
 def lastmod_for(path):
@@ -1061,6 +1070,89 @@ def simple(title, desc, path, h, text, buttons):
     return head(title, desc, path, noindex=True) + body + foot(sticky=False)
 
 
+LB_PATH = 'lucs-tennis-bag/'
+TW_SEARCH = 'https://www.tennis-warehouse.com/search-tennis.html?searchtext='
+
+
+def lucs_bag_noindex():
+    '''One switch for /lucs-tennis-bag/: site.json lucs_bag.noindex (default true).
+    true  -> <meta name="robots" content="noindex, nofollow"> and the page stays out of sitemap.xml.
+    false -> index, follow, and the page is added to sitemap.xml.'''
+    return bool(S.get('lucs_bag', {}).get('noindex', True))
+
+
+def tw_url(item):
+    '''Tennis Warehouse link: direct product page if item.tw_url is set, else the TW site search
+    (form on tennis-warehouse.com: GET /search-tennis.html?searchtext=...). Appends the affiliate ID when configured.'''
+    from urllib.parse import quote, quote_plus
+    url = item.get('tw_url') or (TW_SEARCH + quote_plus(item['tw_search']))
+    aff = str(S.get('tw_affiliate_id') or '').strip()
+    if aff:
+        url += ('&' if '?' in url else '?') + 'aff=' + quote(aff, safe='')
+    return url
+
+
+def lucs_bag_link(cls='more'):
+    lb = S['lucs_bag']
+    return (f'<p class="{cls} lucs-bag-link">Curious about the gear a tennis coach uses? '
+            f'<a class="text-link" href="{u(LB_PATH)}">{e(lb["link_text"])} {ARROW}</a></p>')
+
+
+def lucs_bag_page():
+    """Luc's Bag gear page at /lucs-tennis-bag/. Tennis Warehouse links only (rel sponsored nofollow).
+    noindex,nofollow and out of the sitemap while lucs_bag.noindex is true; never in the nav."""
+    lb = S['lucs_bag']
+    path = LB_PATH
+    items = [('Home', ''), ("Luc's Bag", path)]
+    cards, li = [], []
+    for i, it in enumerate(lb['items']):
+        href = tw_url(it)
+        why = it.get('why') or lb['why_placeholder']
+        cards.append(f'''<article class="lb-card reveal" id="{e(it['id'])}" aria-labelledby="{e(it['id'])}-title">
+<div class="lb-img" role="img" aria-label="Product image placeholder for {e(it['name'])}">{mark('lb-mark')}<span>Product image coming soon</span></div>
+<div class="lb-copy"><p class="lb-num">{i + 1:0>2}</p><h2 id="{e(it['id'])}-title">{e(it['heading'])}</h2>
+<p class="lb-why"><strong>Why Luc uses it:</strong> {e(why)}</p>
+<p class="lb-shop"><a class="btn optic" href="{e(href)}" rel="sponsored nofollow" target="_blank">{e(lb['shop_label'])} {ARROW}<span class="sr"> for {e(it['name'])} (opens in a new tab)</span></a></p></div>
+</article>''')
+        prod = {'@type': 'Product', 'name': it['name'], 'url': href}
+        if it.get('brand'):
+            prod['brand'] = {'@type': 'Brand', 'name': it['brand']}
+        li.append({'@type': 'ListItem', 'position': i + 1, 'item': prod})
+    item_list = {'@type': 'ItemList', '@id': BASE_URL + '/' + path + '#bag', 'name': "Luc Oskwarek's tennis bag",
+                 'numberOfItems': len(li), 'itemListElement': li}
+    faq = {'@type': 'FAQPage', '@id': BASE_URL + '/' + path + '#faq', 'mainEntity': [
+        {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}} for f in lb['faq']]}
+    h1 = '<span class="ln">Luc Oskwarek\u2019s tennis bag:</span> <span class="ln hi">what a tennis coach uses</span>'
+    buttons = f'<a class="btn optic" href="#bag">See the gear {ARROW}</a><a class="btn line" href="#bag-faq">Gear questions</a>'
+    hidden = lucs_bag_noindex()
+    body = f'''<main id="main">
+{page_hero(lb['eyebrow'], h1, lb['lede'], items, buttons)}
+<section class="lb-disc" aria-label="Affiliate disclosure"><div class="wrap">
+<p class="lb-disclosure"><strong>Disclosure:</strong> {e(lb['disclosure'])}</p>
+</div></section>
+<section class="light lb-sec" id="bag" aria-labelledby="bag-title"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">In the bag</p><h2 id="bag-title">What\u2019s in Luc\u2019s bag.</h2>
+<p class="body">One section per item. Exact models are placeholders until they are confirmed.</p></div>
+<div class="lb-grid">{"".join(cards)}</div>
+</div></section>
+<section class="light faq-sec lb-faq" id="bag-faq" aria-labelledby="bag-faq-title"><div class="wrap faq-grid">
+<div class="sec-head reveal"><p class="kicker">Gear FAQ</p><h2 id="bag-faq-title">Luc\u2019s gear questions.</h2>
+<p class="body">Quick answers about the gear Luc uses. Model details will be updated once confirmed.</p>
+<p class="more"><a class="text-link" href="{u('faq/')}">Lesson FAQ {ARROW}</a></p></div>
+<div class="faq-list reveal">{faq_items(lb['faq'])}</div>
+</div></section>
+<section class="area near"><div class="wrap">
+<div class="sec-head"><p class="kicker">More Match Points</p><h2>Train with Luc</h2>
+<p class="body">Private 1-on-1 tennis lessons, {e(PRICE)} per {e(S['lesson_length'])}. {e(AREAS)}.</p></div>
+<p class="more"><a class="btn optic" href="{u()}#request">Request a lesson {ARROW}</a> <a class="text-link" href="{u('about/')}">About Lucas {ARROW}</a></p>
+</div></section>
+</main>
+'''
+    page = head(lb['title'], lb['description'], path, ld_extra=[crumbs(items), item_list, faq]) + body + foot()
+    robots = 'noindex, nofollow' if hidden else 'index, follow'
+    return page.replace('<link rel="canonical"', f'<meta name="robots" content="{robots}">\n<link rel="canonical"', 1)
+
+
 def outputs():
     out = {
         'index.html': index(),
@@ -1080,6 +1172,7 @@ def outputs():
         'high-school-prep/index.html': hs_prep_page(),
         'ct-tennis-courts/index.html': courts_page(),
         'charleston/index.html': charleston_page(),
+        'lucs-tennis-bag/index.html': lucs_bag_page(),
         'site.webmanifest': json.dumps({'name': S['name'], 'short_name': S['short_name'], 'start_url': u(), 'scope': u(),
                                         'display': 'browser', 'background_color': art.NAVY, 'theme_color': art.NAVY,
                                         'icons': [{'src': u('icon-192.png'), 'sizes': '192x192', 'type': 'image/png'},

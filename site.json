@@ -467,11 +467,12 @@
         },
         {
           "id": "string",
-          "hidden": true,
-          "heading": "String [Model TBD]",
-          "name": "Tennis string [Model TBD]",
-          "brand": "[Brand TBD]",
-          "tw_search": "tennis string"
+          "heading": "Solinco Hyper-G — Luc's String",
+          "name": "Solinco Hyper-G 16L/1.25 String",
+          "brand": "Solinco",
+          "tw_search": "Solinco Hyper-G",
+          "tw_url": "https://www.tennis-warehouse.com/Solinco_Hyper-G_16L_125_String/descpageACSOLINCO-SHG16LG.html",
+          "why": "Solinco Hyper-G is a shaped co-polyester monofilament that Tennis Warehouse says combines spin and precision. This set is the 16L/1.25 mm gauge, a 40 ft / 12.2 m set in green, and Tennis Warehouse calls Hyper-G a medium firm string."
         },
         {
           "id": "balls",
@@ -557,8 +558,12 @@
           "a": "Luc uses the Maurten 550ml Drink Flask in Clear. Tennis Warehouse describes this collapsible water bottle as a soft 550 mL flask designed to mix water with Maurten Drink Mixes, with a 42 mm opening and a bite valve that prevents leakage."
         },
         {
+          "q": "What string does Luc use?",
+          "a": "The string on this page is Solinco Hyper-G, shown in the 16L/1.25 mm gauge. For a Solinco Hyper-G review of the product itself, Tennis Warehouse describes Hyper-G as a shaped co-polyester monofilament that combines spin and precision, and calls it a medium firm string sold in 40 ft / 12.2 m sets."
+        },
+        {
           "q": "What is in Luc Oskwarek's tennis bag?",
-          "a": "ASICS Gel-Resolution X tennis shoes, a Tecnifibre T-Fight 305S racquet, Wilson US Open Extra Duty tennis balls, a Maurten 550ml Drink Flask, a Wilson RF Tournament Racquet 15 Pack Bag, a Nike Winter Carlos Graphic T-Shirt, and a Nike Winter Jannik Graphic T-Shirt."
+          "a": "ASICS Gel-Resolution X tennis shoes, a Tecnifibre T-Fight 305S racquet, Solinco Hyper-G tennis string, Wilson US Open Extra Duty tennis balls, a Maurten 550ml Drink Flask, a Wilson RF Tournament Racquet 15 Pack Bag, a Nike Winter Carlos Graphic T-Shirt, and a Nike Winter Jannik Graphic T-Shirt."
         }
       ],
       "link_text": "See Luc's tennis bag"

@@ -1132,7 +1132,7 @@ def lucs_bag_page():
 </div></section>
 <section class="light lb-sec" id="bag" aria-labelledby="bag-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">In the bag</p><h2 id="bag-title">What\u2019s in Luc\u2019s bag.</h2>
-<p class="body">One section per item. Exact models are placeholders until they are confirmed.</p></div>
+<p class="body">One section per item. Models marked TBD are placeholders until they are confirmed.</p></div>
 <div class="lb-grid">{"".join(cards)}</div>
 </div></section>
 <section class="light faq-sec lb-faq" id="bag-faq" aria-labelledby="bag-faq-title"><div class="wrap faq-grid">

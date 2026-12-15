@@ -449,17 +449,28 @@
       "items": [
         {
           "id": "shoes",
-          "heading": "ASICS [Model TBD] Tennis Shoes",
-          "name": "ASICS [Model TBD] tennis shoes",
+          "heading": "ASICS Gel-Resolution X — Luc's Tennis Shoe",
+          "name": "ASICS Gel-Resolution X men's tennis shoes",
           "brand": "ASICS",
-          "tw_search": "ASICS tennis shoes"
+          "tw_search": "ASICS tennis shoes",
+          "tw_url": "https://www.tennis-warehouse.com/Asics_Gel_Resolution_X_White_Black_Mens_Shoes/descpageMSASICS-AGRXWHB.html",
+          "why": "[TBD — edit before launch] Luc wears the ASICS Gel-Resolution X, the current Gel-Resolution version sold by Tennis Warehouse. Tennis Warehouse describes this 10th generation of the Gel-Resolution as delivering stability, durability and comfort, and backs it with its 6-month outsole durability guarantee. [TBD: Luc's own reasons for choosing it.]"
         },
         {
           "id": "racquet",
-          "heading": "Tecnifibre [Model TBD] Racquet",
-          "name": "Tecnifibre [Model TBD] racquet",
+          "heading": "Tecnifibre T-Fight 305S — Luc's Racquet",
+          "name": "Tecnifibre T-Fight 305S racquet",
           "brand": "Tecnifibre",
-          "tw_search": "Tecnifibre racquet"
+          "tw_search": "Tecnifibre T-Fight 305S",
+          "tw_url": "https://www.tennis-warehouse.com/Tecnifibre_TFight_305S/descpageRCTFUSA-TF305S.html",
+          "why": "[TBD — edit before launch] Luc plays with the Tecnifibre T-Fight 305S. Tennis Warehouse describes it as combining a control-oriented 98 in² head with the accuracy of an 18-main string pattern, with a more head-light balance than the previous version. [TBD: Luc's own reasons for choosing it.]"
+        },
+        {
+          "id": "string",
+          "heading": "String [Model TBD]",
+          "name": "Tennis string [Model TBD]",
+          "brand": "[Brand TBD]",
+          "tw_search": "tennis string"
         },
         {
           "id": "balls",
@@ -477,10 +488,12 @@
         },
         {
           "id": "bag",
-          "heading": "Federer Bag [Brand & Model TBD]",
-          "name": "Federer bag [Brand & Model TBD]",
-          "brand": "[Brand TBD]",
-          "tw_search": "Federer tennis bag"
+          "heading": "Wilson RF Tournament 15 Pack Bag — Luc's Tennis Bag",
+          "name": "Wilson RF Tournament Racquet 15 Pack Bag",
+          "brand": "Wilson",
+          "tw_search": "Wilson RF Tournament 15 Pack Bag",
+          "tw_url": "https://www.tennis-warehouse.com/Wilson_RF_Tournament_Racquet_15_Pack_Bag/descpageBGWILSON-WRF15B.html",
+          "why": "[TBD — edit before launch] Luc carries the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says it was designed, inspired and tested by Roger Federer, and that its 3 main compartments hold up to 15 racquets. [TBD: Luc's own reasons for choosing it.]"
         },
         {
           "id": "alcaraz-shirt",
@@ -507,19 +520,23 @@
       "faq": [
         {
           "q": "What racquet does Luc use?",
-          "a": "Luc uses a Tecnifibre [Model TBD] racquet. The exact model will be listed here once it is confirmed."
+          "a": "Luc uses the Tecnifibre T-Fight 305S racquet. Tennis Warehouse describes the T-Fight 305S as combining a control-oriented 98 in² head with the accuracy of an 18-main string pattern. [TBD: Luc's own notes on how it plays, for anyone comparing a Tecnifibre T-Fight 305S review.]"
         },
         {
           "q": "What tennis shoes does Luc wear?",
-          "a": "Luc wears ASICS [Model TBD] tennis shoes."
+          "a": "Luc wears ASICS Gel-Resolution X tennis shoes, the current Gel-Resolution version sold by Tennis Warehouse. Tennis Warehouse describes this 10th generation of the Gel-Resolution as delivering stability, durability and comfort, and backs it with its 6-month outsole durability guarantee. [TBD: Luc's own notes on fit and feel, for anyone comparing an ASICS Gel-Resolution review or looking for the best ASICS tennis shoes for their game.]"
         },
         {
           "q": "What tennis balls does Luc use?",
           "a": "Luc uses Wilson [Model TBD] US Open tennis balls."
         },
         {
+          "q": "What tennis bag does Luc use?",
+          "a": "Luc uses the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says this Federer tennis bag was designed, inspired and tested by Roger Federer, with 3 main compartments that hold up to 15 racquets. [TBD: Luc's own notes on the bag, for anyone comparing a Wilson RF Tournament bag review or looking for a Federer tennis bag.]"
+        },
+        {
           "q": "What is in Luc Oskwarek's tennis bag?",
-          "a": "ASICS tennis shoes, a Tecnifibre racquet, Wilson US Open tennis balls, an Australian Open water bottle, a Federer bag, Alcaraz and Sinner shirts, and Nike tennis apparel. Exact models are being confirmed."
+          "a": "ASICS Gel-Resolution X tennis shoes, a Tecnifibre T-Fight 305S racquet, Wilson US Open tennis balls, an Australian Open water bottle, a Wilson RF Tournament Racquet 15 Pack Bag, Alcaraz and Sinner shirts, Nike tennis apparel, and tennis string [Model TBD]. Models still marked TBD are being confirmed."
         }
       ],
       "link_text": "See Luc's tennis bag"

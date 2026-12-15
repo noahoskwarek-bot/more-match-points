@@ -437,12 +437,12 @@
     "tw_affiliate_id": "",
     "_affiliate_help": "Affiliate IDs for /lucs-tennis-bag/. tw_affiliate_id: when set, it is appended to every Tennis Warehouse link as the query param 'aff' (PLACEHOLDER name: Tennis Warehouse does not publish its affiliate link format, and its affiliate applications are paused; confirm the real param with TW before going live). amazon_tag and show_amazon are unused for now: the page shows Tennis Warehouse links only.",
     "lucs_bag": {
-      "noindex": true,
+      "noindex": false,
       "_help": "Luc's Bag gear page /lucs-tennis-bag/. noindex=true: page gets <meta robots noindex, nofollow> and stays OUT of sitemap.xml (and out of the nav). To go live: set noindex to false, run python3 build.py; the page becomes index, follow and is added to the sitemap. Models are placeholders until confirmed. tw_search = Tennis Warehouse search term used for the Shop button (tw_url = optional direct TW product page, used instead when set).",
       "title": "Luc Oskwarek's Tennis Bag: What a Tennis Coach Uses",
-      "description": "Luc Oskwarek's tennis bag: the shoes, racquet, balls, bottle, bag and apparel a tennis coach uses, with a Tennis Warehouse link for each item.",
+      "description": "Luc Oskwarek's tennis bag: the shoes, racquet, balls, bottle, bag and shirts a tennis coach uses, with a Tennis Warehouse link for each item.",
       "eyebrow": "Luc's Bag",
-      "lede": "A look inside Luc Oskwarek's tennis bag: the gear a tennis coach uses on court, from shoes and racquet to balls, bottle, bag and apparel. Models are being confirmed and will be listed here soon.",
+      "lede": "A look inside Luc Oskwarek's tennis bag: the gear a tennis coach uses on court, from shoes and racquet to balls, bottle, bag and shirts. Each item links to its product page at Tennis Warehouse.",
       "disclosure": "Some links are Tennis Warehouse affiliate links, so I may earn a commission at no cost to you.",
       "why_placeholder": "[TBD]",
       "shop_label": "Shop at Tennis Warehouse",
@@ -454,7 +454,7 @@
           "brand": "ASICS",
           "tw_search": "ASICS tennis shoes",
           "tw_url": "https://www.tennis-warehouse.com/Asics_Gel_Resolution_X_White_Black_Mens_Shoes/descpageMSASICS-AGRXWHB.html",
-          "why": "[TBD — edit before launch] Luc wears the ASICS Gel-Resolution X, the current Gel-Resolution version sold by Tennis Warehouse. Tennis Warehouse describes this 10th generation of the Gel-Resolution as delivering stability, durability and comfort, and backs it with its 6-month outsole durability guarantee. [TBD: Luc's own reasons for choosing it.]"
+          "why": "Luc wears the ASICS Gel-Resolution X, the current Gel-Resolution version sold by Tennis Warehouse. Tennis Warehouse describes this 10th generation of the Gel-Resolution as delivering stability, durability and comfort, and backs it with its 6-month outsole durability guarantee."
         },
         {
           "id": "racquet",
@@ -463,10 +463,11 @@
           "brand": "Tecnifibre",
           "tw_search": "Tecnifibre T-Fight 305S",
           "tw_url": "https://www.tennis-warehouse.com/Tecnifibre_TFight_305S/descpageRCTFUSA-TF305S.html",
-          "why": "[TBD — edit before launch] Luc plays with the Tecnifibre T-Fight 305S. Tennis Warehouse describes it as combining a control-oriented 98 in² head with the accuracy of an 18-main string pattern, with a more head-light balance than the previous version. [TBD: Luc's own reasons for choosing it.]"
+          "why": "Luc plays with the Tecnifibre T-Fight 305S. Tennis Warehouse describes it as combining a control-oriented 98 in² head with the accuracy of an 18-main string pattern, with a more head-light balance than the previous version."
         },
         {
           "id": "string",
+          "hidden": true,
           "heading": "String [Model TBD]",
           "name": "Tennis string [Model TBD]",
           "brand": "[Brand TBD]",
@@ -479,7 +480,7 @@
           "brand": "Wilson",
           "tw_search": "Wilson US Open Extra Duty tennis balls",
           "tw_url": "https://www.tennis-warehouse.com/Wilson_US_Open_XD_Tennis_Ball_3-Ball_24_Can_Case_/descpageWILSON-USOC.html",
-          "why": "[TBD \u2014 edit before launch] Luc practices with Wilson US Open Extra Duty tennis balls, bought as a 24-can case of 3-ball cans. Tennis Warehouse notes that Wilson has been the Official Ball of the U.S. Open since 1979, that the extra duty felt is best suited for hard courts, and that the balls are sanctioned for ITF and USTA tournaments. [TBD: Luc's own reasons for choosing them.]"
+          "why": "Luc practices with Wilson US Open Extra Duty tennis balls, bought as a 24-can case of 3-ball cans. Tennis Warehouse notes that Wilson has been the Official Ball of the U.S. Open since 1979, that the extra duty felt is best suited for hard courts, and that the balls are sanctioned for ITF and USTA tournaments."
         },
         {
           "id": "bottle",
@@ -488,7 +489,7 @@
           "brand": "Maurten",
           "tw_search": "Maurten 550ml Drink Flask",
           "tw_url": "https://www.tennis-warehouse.com/Maurten_550ml_Drink_Flask_Clear/descpageMAUR-MA55DF.html",
-          "why": "[TBD \u2014 edit before launch] Luc uses the Maurten 550ml Drink Flask in Clear. Tennis Warehouse describes it as a soft, collapsible 550 mL flask designed to mix water with Maurten Drink Mixes, with a 42 mm opening for easy filling and an included bite valve that prevents leakage. [TBD: Luc's own reasons for choosing it.]"
+          "why": "Luc uses the Maurten 550ml Drink Flask in Clear. Tennis Warehouse describes it as a soft, collapsible 550 mL flask designed to mix water with Maurten Drink Mixes, with a 42 mm opening for easy filling and an included bite valve that prevents leakage."
         },
         {
           "id": "bag",
@@ -497,7 +498,7 @@
           "brand": "Wilson",
           "tw_search": "Wilson RF Tournament 15 Pack Bag",
           "tw_url": "https://www.tennis-warehouse.com/Wilson_RF_Tournament_Racquet_15_Pack_Bag/descpageBGWILSON-WRF15B.html",
-          "why": "[TBD — edit before launch] Luc carries the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says it was designed, inspired and tested by Roger Federer, and that its 3 main compartments hold up to 15 racquets. [TBD: Luc's own reasons for choosing it.]"
+          "why": "Luc carries the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says it was designed, inspired and tested by Roger Federer, and that its 3 main compartments hold up to 15 racquets."
         },
         {
           "id": "alcaraz-shirt",
@@ -506,7 +507,7 @@
           "brand": "Nike",
           "tw_search": "Nike Carlos Graphic T-Shirt",
           "tw_url": "https://www.tennis-warehouse.com/Nike_Mens_Winter_Carlos_Graphic_T-Shirt_-_Black/descpageMANIKE-NMWCGTB.html?color=BK",
-          "why": "[TBD — edit before launch] Luc wears the Nike Men's Winter Carlos Graphic T-Shirt in Black. Tennis Warehouse describes it as a soft graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve. [TBD: Luc's own reasons for choosing it.]"
+          "why": "Luc wears the Nike Men's Winter Carlos Graphic T-Shirt in Black. Tennis Warehouse describes it as a soft graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve."
         },
         {
           "id": "sinner-shirt",
@@ -515,10 +516,11 @@
           "brand": "Nike",
           "tw_search": "Nike Jannik Graphic T-Shirt",
           "tw_url": "https://www.tennis-warehouse.com/Nike_Mens_Winter_Jannik_Graphic_T-Shirt_-_Sail/descpageMANIKE-NMWJGS.html?color=WH",
-          "why": "[TBD — edit before launch] Luc wears the Nike Men's Winter Jannik Graphic T-Shirt in Sail. Tennis Warehouse describes it as a graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve. [TBD: Luc's own reasons for choosing it.]"
+          "why": "Luc wears the Nike Men's Winter Jannik Graphic T-Shirt in Sail. Tennis Warehouse describes it as a graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve."
         },
         {
           "id": "apparel",
+          "hidden": true,
           "heading": "Nike Tennis Apparel [Model TBD]",
           "name": "Nike tennis apparel [Model TBD]",
           "brand": "Nike",
@@ -528,35 +530,35 @@
       "faq": [
         {
           "q": "What racquet does Luc use?",
-          "a": "Luc uses the Tecnifibre T-Fight 305S racquet. Tennis Warehouse describes the T-Fight 305S as combining a control-oriented 98 in² head with the accuracy of an 18-main string pattern. [TBD: Luc's own notes on how it plays, for anyone comparing a Tecnifibre T-Fight 305S review.]"
+          "a": "Luc uses the Tecnifibre T-Fight 305S racquet. Tennis Warehouse describes the T-Fight 305S as combining a control-oriented 98 in² head with the accuracy of an 18-main string pattern."
         },
         {
           "q": "What tennis shoes does Luc wear?",
-          "a": "Luc wears ASICS Gel-Resolution X tennis shoes, the current Gel-Resolution version sold by Tennis Warehouse. Tennis Warehouse describes this 10th generation of the Gel-Resolution as delivering stability, durability and comfort, and backs it with its 6-month outsole durability guarantee. [TBD: Luc's own notes on fit and feel, for anyone comparing an ASICS Gel-Resolution review or looking for the best ASICS tennis shoes for their game.]"
+          "a": "Luc wears ASICS Gel-Resolution X tennis shoes, the current Gel-Resolution version sold by Tennis Warehouse. Tennis Warehouse describes this 10th generation of the Gel-Resolution as delivering stability, durability and comfort, and backs it with its 6-month outsole durability guarantee."
         },
         {
           "q": "What tennis balls does Luc use?",
-          "a": "Luc uses Wilson US Open Extra Duty tennis balls, in a 24-can case of 3-ball cans. Tennis Warehouse notes that Wilson has been the Official Ball of the U.S. Open since 1979 and that the extra duty felt is best suited for hard courts. [TBD: Luc's own notes on the balls.]"
+          "a": "Luc uses Wilson US Open Extra Duty tennis balls, in a 24-can case of 3-ball cans. Tennis Warehouse notes that Wilson has been the Official Ball of the U.S. Open since 1979 and that the extra duty felt is best suited for hard courts."
         },
         {
           "q": "What Alcaraz shirt does Luc wear?",
-          "a": "Luc wears the Nike Men's Winter Carlos Graphic T-Shirt in Black. This Carlos Alcaraz Nike shirt has a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve, according to Tennis Warehouse. [TBD: Luc's own notes on the shirt.]"
+          "a": "Luc wears the Nike Men's Winter Carlos Graphic T-Shirt in Black. This Carlos Alcaraz Nike shirt has a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve, according to Tennis Warehouse."
         },
         {
           "q": "What Sinner shirt does Luc wear?",
-          "a": "Luc wears the Nike Men's Winter Jannik Graphic T-Shirt in Sail. This Jannik Sinner Nike shirt has a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve, according to Tennis Warehouse. [TBD: Luc's own notes on the shirt.]"
+          "a": "Luc wears the Nike Men's Winter Jannik Graphic T-Shirt in Sail. This Jannik Sinner Nike shirt has a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve, according to Tennis Warehouse."
         },
         {
           "q": "What tennis bag does Luc use?",
-          "a": "Luc uses the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says this Federer tennis bag was designed, inspired and tested by Roger Federer, with 3 main compartments that hold up to 15 racquets. [TBD: Luc's own notes on the bag, for anyone comparing a Wilson RF Tournament bag review or looking for a Federer tennis bag.]"
+          "a": "Luc uses the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says this Federer tennis bag was designed, inspired and tested by Roger Federer, with 3 main compartments that hold up to 15 racquets."
         },
         {
           "q": "What water bottle does Luc use?",
-          "a": "Luc uses the Maurten 550ml Drink Flask in Clear. Tennis Warehouse describes this collapsible water bottle as a soft 550 mL flask designed to mix water with Maurten Drink Mixes, with a 42 mm opening and a bite valve that prevents leakage. [TBD: Luc's own notes on the flask, for anyone comparing a Maurten drink flask review.]"
+          "a": "Luc uses the Maurten 550ml Drink Flask in Clear. Tennis Warehouse describes this collapsible water bottle as a soft 550 mL flask designed to mix water with Maurten Drink Mixes, with a 42 mm opening and a bite valve that prevents leakage."
         },
         {
           "q": "What is in Luc Oskwarek's tennis bag?",
-          "a": "ASICS Gel-Resolution X tennis shoes, a Tecnifibre T-Fight 305S racquet, Wilson US Open Extra Duty tennis balls, a Maurten 550ml Drink Flask, a Wilson RF Tournament Racquet 15 Pack Bag, a Nike Winter Carlos Graphic T-Shirt, a Nike Winter Jannik Graphic T-Shirt, Nike tennis apparel, and tennis string [Model TBD]. Models still marked TBD are being confirmed."
+          "a": "ASICS Gel-Resolution X tennis shoes, a Tecnifibre T-Fight 305S racquet, Wilson US Open Extra Duty tennis balls, a Maurten 550ml Drink Flask, a Wilson RF Tournament Racquet 15 Pack Bag, a Nike Winter Carlos Graphic T-Shirt, and a Nike Winter Jannik Graphic T-Shirt."
         }
       ],
       "link_text": "See Luc's tennis bag"

@@ -1105,11 +1105,13 @@ def lucs_bag_page():
     path = LB_PATH
     items = [('Home', ''), ("Luc's Bag", path)]
     cards, li = [], []
-    for i, it in enumerate(lb['items']):
+    items_shown = [it for it in lb['items'] if not it.get('hidden')]  # hidden: true keeps an unconfirmed item in site.json but off the page
+    faqs_shown = [f for f in lb['faq'] if not f.get('hidden')]
+    for i, it in enumerate(items_shown):
         href = tw_url(it)
-        why = it.get('why') or lb['why_placeholder']
+        why = it.get('why') or ''
         cards.append(f'''<article class="lb-card reveal" id="{e(it['id'])}" aria-labelledby="{e(it['id'])}-title">
-<div class="lb-img" role="img" aria-label="Product image placeholder for {e(it['name'])}">{mark('lb-mark')}<span>Product image coming soon</span></div>
+<div class="lb-img" role="img" aria-label="{e(it['name'])}">{mark('lb-mark')}<span>Product image coming soon</span></div>
 <div class="lb-copy"><p class="lb-num">{i + 1:0>2}</p><h2 id="{e(it['id'])}-title">{e(it['heading'])}</h2>
 <p class="lb-why"><strong>Why Luc uses it:</strong> {e(why)}</p>
 <p class="lb-shop"><a class="btn optic" href="{e(href)}" rel="sponsored nofollow" target="_blank">{e(lb['shop_label'])} {ARROW}<span class="sr"> for {e(it['name'])} (opens in a new tab)</span></a></p></div>
@@ -1121,7 +1123,7 @@ def lucs_bag_page():
     item_list = {'@type': 'ItemList', '@id': BASE_URL + '/' + path + '#bag', 'name': "Luc Oskwarek's tennis bag",
                  'numberOfItems': len(li), 'itemListElement': li}
     faq = {'@type': 'FAQPage', '@id': BASE_URL + '/' + path + '#faq', 'mainEntity': [
-        {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}} for f in lb['faq']]}
+        {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}} for f in faqs_shown]}
     h1 = '<span class="ln">Luc Oskwarek\u2019s tennis bag:</span> <span class="ln hi">what a tennis coach uses</span>'
     buttons = f'<a class="btn optic" href="#bag">See the gear {ARROW}</a><a class="btn line" href="#bag-faq">Gear questions</a>'
     hidden = lucs_bag_noindex()
@@ -1132,14 +1134,14 @@ def lucs_bag_page():
 </div></section>
 <section class="light lb-sec" id="bag" aria-labelledby="bag-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">In the bag</p><h2 id="bag-title">What\u2019s in Luc\u2019s bag.</h2>
-<p class="body">One section per item. Models marked TBD are placeholders until they are confirmed.</p></div>
+<p class="body">One section per item, each with a link to its Tennis Warehouse page.</p></div>
 <div class="lb-grid">{"".join(cards)}</div>
 </div></section>
 <section class="light faq-sec lb-faq" id="bag-faq" aria-labelledby="bag-faq-title"><div class="wrap faq-grid">
 <div class="sec-head reveal"><p class="kicker">Gear FAQ</p><h2 id="bag-faq-title">Luc\u2019s gear questions.</h2>
 <p class="body">Quick answers about the gear Luc uses. Model details will be updated once confirmed.</p>
 <p class="more"><a class="text-link" href="{u('faq/')}">Lesson FAQ {ARROW}</a></p></div>
-<div class="faq-list reveal">{faq_items(lb['faq'])}</div>
+<div class="faq-list reveal">{faq_items(faqs_shown)}</div>
 </div></section>
 <section class="area near"><div class="wrap">
 <div class="sec-head"><p class="kicker">More Match Points</p><h2>Train with Luc</h2>

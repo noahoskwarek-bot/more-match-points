@@ -67,7 +67,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
         markup = h.split('</style>', 1)[-1]
         if 'amazon' in markup.lower(): errors.append(f'{rel}: Amazon reference on page')
         shops = re.findall(r'<a class="btn optic" href="(https://www\.tennis-warehouse\.com/[^"]*)"([^>]*)>', markup)
-        if len(shops) != len(S['lucs_bag']['items']): errors.append(f'{rel}: {len(shops)} Tennis Warehouse buttons for {len(S["lucs_bag"]["items"])} items')
+        if len(shops) != len([i for i in S['lucs_bag']['items'] if not i.get('hidden')]): errors.append(f'{rel}: {len(shops)} Tennis Warehouse buttons for {len(S["lucs_bag"]["items"])} items')
         for href, attrs in shops:
             if 'rel="sponsored nofollow"' not in attrs or 'target="_blank"' not in attrs: errors.append(f'{rel}: shop button missing rel/target: {href}')
         if S['lucs_bag']['disclosure'] not in html.unescape(h): errors.append(f'{rel}: affiliate disclosure missing')

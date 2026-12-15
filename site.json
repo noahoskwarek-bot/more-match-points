@@ -444,6 +444,7 @@
       "eyebrow": "Luc's Bag",
       "lede": "A look inside Luc Oskwarek's tennis bag: the gear a tennis coach uses on court, from shoes and racquet to balls, bottle, bag and shirts. Each item links to its product page at Tennis Warehouse.",
       "disclosure": "Some links are Tennis Warehouse affiliate links, so I may earn a commission at no cost to you.",
+      "image_credit": "Product images: Tennis-Warehouse.com",
       "why_placeholder": "[TBD]",
       "shop_label": "Shop at Tennis Warehouse",
       "items": [
@@ -454,6 +455,8 @@
           "brand": "ASICS",
           "tw_search": "ASICS tennis shoes",
           "tw_url": "https://www.tennis-warehouse.com/Asics_Gel_Resolution_X_White_Black_Mens_Shoes/descpageMSASICS-AGRXWHB.html",
+          "image": "images/lucs-bag/asics-gel-resolution-x-mens.webp",
+          "image_alt": "ASICS Gel-Resolution X men's tennis shoe in White/Black",
           "why": "Luc wears the ASICS Gel-Resolution X, the current Gel-Resolution version sold by Tennis Warehouse. Tennis Warehouse describes this 10th generation of the Gel-Resolution as delivering stability, durability and comfort, and backs it with its 6-month outsole durability guarantee."
         },
         {
@@ -463,6 +466,8 @@
           "brand": "Tecnifibre",
           "tw_search": "Tecnifibre T-Fight 305S",
           "tw_url": "https://www.tennis-warehouse.com/Tecnifibre_TFight_305S/descpageRCTFUSA-TF305S.html",
+          "image": "images/lucs-bag/tecnifibre-t-fight-305s.webp",
+          "image_alt": "Tecnifibre T-Fight 305S tennis racquet",
           "why": "Luc plays with the Tecnifibre T-Fight 305S. Tennis Warehouse describes it as combining a control-oriented 98 in² head with the accuracy of an 18-main string pattern, with a more head-light balance than the previous version."
         },
         {
@@ -472,6 +477,8 @@
           "brand": "Solinco",
           "tw_search": "Solinco Hyper-G",
           "tw_url": "https://www.tennis-warehouse.com/Solinco_Hyper-G_16L_125_String/descpageACSOLINCO-SHG16LG.html",
+          "image": "images/lucs-bag/solinco-hyper-g-16l.webp",
+          "image_alt": "Solinco Hyper-G tennis string set",
           "why": "Solinco Hyper-G is a shaped co-polyester monofilament that Tennis Warehouse says combines spin and precision. This set is the 16L/1.25 mm gauge, a 40 ft / 12.2 m set in green, and Tennis Warehouse calls Hyper-G a medium firm string."
         },
         {
@@ -481,6 +488,8 @@
           "brand": "Wilson",
           "tw_search": "Wilson US Open Extra Duty tennis balls",
           "tw_url": "https://www.tennis-warehouse.com/Wilson_US_Open_XD_Tennis_Ball_3-Ball_24_Can_Case_/descpageWILSON-USOC.html",
+          "image": "images/lucs-bag/wilson-us-open-extra-duty-tennis-balls.webp",
+          "image_alt": "Wilson US Open Extra Duty tennis balls, 24-can case of 3-ball cans",
           "why": "Luc practices with Wilson US Open Extra Duty tennis balls, bought as a 24-can case of 3-ball cans. Tennis Warehouse notes that Wilson has been the Official Ball of the U.S. Open since 1979, that the extra duty felt is best suited for hard courts, and that the balls are sanctioned for ITF and USTA tournaments."
         },
         {
@@ -490,6 +499,8 @@
           "brand": "Maurten",
           "tw_search": "Maurten 550ml Drink Flask",
           "tw_url": "https://www.tennis-warehouse.com/Maurten_550ml_Drink_Flask_Clear/descpageMAUR-MA55DF.html",
+          "image": "images/lucs-bag/maurten-550ml-drink-flask-clear.webp",
+          "image_alt": "Maurten 550ml Drink Flask in Clear",
           "why": "Luc uses the Maurten 550ml Drink Flask in Clear. Tennis Warehouse describes it as a soft, collapsible 550 mL flask designed to mix water with Maurten Drink Mixes, with a 42 mm opening for easy filling and an included bite valve that prevents leakage."
         },
         {
@@ -499,6 +510,8 @@
           "brand": "Wilson",
           "tw_search": "Wilson RF Tournament 15 Pack Bag",
           "tw_url": "https://www.tennis-warehouse.com/Wilson_RF_Tournament_Racquet_15_Pack_Bag/descpageBGWILSON-WRF15B.html",
+          "image": "images/lucs-bag/wilson-rf-tournament-15-pack-bag.webp",
+          "image_alt": "Wilson RF Tournament Racquet 15 Pack Bag in black",
           "why": "Luc carries the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says it was designed, inspired and tested by Roger Federer, and that its 3 main compartments hold up to 15 racquets."
         },
         {
@@ -508,6 +521,8 @@
           "brand": "Nike",
           "tw_search": "Nike Carlos Graphic T-Shirt",
           "tw_url": "https://www.tennis-warehouse.com/Nike_Mens_Winter_Carlos_Graphic_T-Shirt_-_Black/descpageMANIKE-NMWCGTB.html?color=BK",
+          "image": "images/lucs-bag/nike-winter-carlos-graphic-t-shirt-black.webp",
+          "image_alt": "Nike Men's Winter Carlos Graphic T-Shirt in Black",
           "why": "Luc wears the Nike Men's Winter Carlos Graphic T-Shirt in Black. Tennis Warehouse describes it as a soft graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve."
         },
         {
@@ -517,6 +532,8 @@
           "brand": "Nike",
           "tw_search": "Nike Jannik Graphic T-Shirt",
           "tw_url": "https://www.tennis-warehouse.com/Nike_Mens_Winter_Jannik_Graphic_T-Shirt_-_Sail/descpageMANIKE-NMWJGS.html?color=WH",
+          "image": "images/lucs-bag/nike-winter-jannik-graphic-t-shirt-sail.webp",
+          "image_alt": "Nike Men's Winter Jannik Graphic T-Shirt in Sail",
           "why": "Luc wears the Nike Men's Winter Jannik Graphic T-Shirt in Sail. Tennis Warehouse describes it as a graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve."
         },
         {

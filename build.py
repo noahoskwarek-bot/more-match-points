@@ -1099,6 +1099,39 @@ def lucs_bag_link(cls='more'):
             f'<a class="text-link" href="{u(LB_PATH)}">{e(lb["link_text"])} {ARROW}</a></p>')
 
 
+def webp_size(path):
+    """(width, height) of a WebP file, read from its header (no Pillow needed at build time)."""
+    import struct
+    b = open(path, 'rb').read(40)
+    if b[:4] != b'RIFF' or b[8:12] != b'WEBP':
+        raise ValueError(f'{path}: not a WebP file')
+    chunk = b[12:16]
+    if chunk == b'VP8X':
+        w = int.from_bytes(b[24:27], 'little') + 1
+        h = int.from_bytes(b[27:30], 'little') + 1
+    elif chunk == b'VP8 ':
+        w, h = struct.unpack('<HH', b[26:30])
+        w &= 0x3FFF; h &= 0x3FFF
+    elif chunk == b'VP8L':
+        bits = int.from_bytes(b[21:25], 'little')
+        w = (bits & 0x3FFF) + 1
+        h = ((bits >> 14) & 0x3FFF) + 1
+    else:
+        raise ValueError(f'{path}: unknown WebP chunk {chunk!r}')
+    return w, h
+
+
+def lb_image(it, href):
+    """Product image for a Luc's Bag item, linked to its Tennis Warehouse page.
+    Items without an `image` (e.g. hidden placeholders) keep the styled placeholder."""
+    if not it.get('image'):
+        return f'<div class="lb-img" role="img" aria-label="{e(it['name'])}">{mark('lb-mark')}<span>Product image coming soon</span></div>'
+    w, h = webp_size(os.path.join(ROOT, it['image']))
+    alt = it.get('image_alt') or it['name']
+    return (f'<a class="lb-img lb-img-photo" href="{e(href)}" rel="sponsored nofollow" target="_blank">'
+            f'<img src="{u(it['image'])}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>')
+
+
 def lucs_bag_page():
     """Luc's Bag gear page at /lucs-tennis-bag/. Tennis Warehouse links only (rel sponsored nofollow).
     noindex,nofollow and out of the sitemap while lucs_bag.noindex is true; never in the nav."""
@@ -1112,12 +1145,14 @@ def lucs_bag_page():
         href = tw_url(it)
         why = it.get('why') or ''
         cards.append(f'''<article class="lb-card reveal" id="{e(it['id'])}" aria-labelledby="{e(it['id'])}-title">
-<div class="lb-img" role="img" aria-label="{e(it['name'])}">{mark('lb-mark')}<span>Product image coming soon</span></div>
+{lb_image(it, href)}
 <div class="lb-copy"><p class="lb-num">{i + 1:0>2}</p><h2 id="{e(it['id'])}-title">{e(it['heading'])}</h2>
 <p class="lb-why"><strong>Why Luc uses it:</strong> {e(why)}</p>
 <p class="lb-shop"><a class="btn optic" href="{e(href)}" rel="sponsored nofollow" target="_blank">{e(lb['shop_label'])} {ARROW}<span class="sr"> for {e(it['name'])} (opens in a new tab)</span></a></p></div>
 </article>''')
         prod = {'@type': 'Product', 'name': it['name'], 'url': href}
+        if it.get('image'):
+            prod['image'] = BASE_URL + '/' + it['image'].lstrip('/')
         if it.get('brand'):
             prod['brand'] = {'@type': 'Brand', 'name': it['brand']}
         li.append({'@type': 'ListItem', 'position': i + 1, 'item': prod})
@@ -1132,6 +1167,7 @@ def lucs_bag_page():
 {page_hero(lb['eyebrow'], h1, lb['lede'], items, buttons)}
 <section class="lb-disc" aria-label="Affiliate disclosure"><div class="wrap">
 <p class="lb-disclosure"><strong>Disclosure:</strong> {e(lb['disclosure'])}</p>
+{('<p class="lb-credit">' + e(lb['image_credit']) + '</p>') if lb.get('image_credit') else ''}
 </div></section>
 <section class="light lb-sec" id="bag" aria-labelledby="bag-title"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">In the bag</p><h2 id="bag-title">What\u2019s in Luc\u2019s bag.</h2>

@@ -497,17 +497,21 @@
         },
         {
           "id": "alcaraz-shirt",
-          "heading": "Alcaraz Shirt [Brand & Model TBD]",
-          "name": "Alcaraz shirt [Brand & Model TBD]",
-          "brand": "[Brand TBD]",
-          "tw_search": "Alcaraz shirt"
+          "heading": "Nike Winter Carlos Graphic T-Shirt — Luc's Alcaraz Shirt",
+          "name": "Nike Men's Winter Carlos Graphic T-Shirt - Black",
+          "brand": "Nike",
+          "tw_search": "Nike Carlos Graphic T-Shirt",
+          "tw_url": "https://www.tennis-warehouse.com/Nike_Mens_Winter_Carlos_Graphic_T-Shirt_-_Black/descpageMANIKE-NMWCGTB.html?color=BK",
+          "why": "[TBD — edit before launch] Luc wears the Nike Men's Winter Carlos Graphic T-Shirt in Black. Tennis Warehouse describes it as a soft graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve. [TBD: Luc's own reasons for choosing it.]"
         },
         {
           "id": "sinner-shirt",
-          "heading": "Sinner Shirt [Brand & Model TBD]",
-          "name": "Sinner shirt [Brand & Model TBD]",
-          "brand": "[Brand TBD]",
-          "tw_search": "Sinner shirt"
+          "heading": "Nike Winter Jannik Graphic T-Shirt — Luc's Sinner Shirt",
+          "name": "Nike Men's Winter Jannik Graphic T-Shirt - Sail",
+          "brand": "Nike",
+          "tw_search": "Nike Jannik Graphic T-Shirt",
+          "tw_url": "https://www.tennis-warehouse.com/Nike_Mens_Winter_Jannik_Graphic_T-Shirt_-_Sail/descpageMANIKE-NMWJGS.html?color=WH",
+          "why": "[TBD — edit before launch] Luc wears the Nike Men's Winter Jannik Graphic T-Shirt in Sail. Tennis Warehouse describes it as a graphic shirt with a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve. [TBD: Luc's own reasons for choosing it.]"
         },
         {
           "id": "apparel",
@@ -531,12 +535,20 @@
           "a": "Luc uses Wilson [Model TBD] US Open tennis balls."
         },
         {
+          "q": "What Alcaraz shirt does Luc wear?",
+          "a": "Luc wears the Nike Men's Winter Carlos Graphic T-Shirt in Black. This Carlos Alcaraz Nike shirt has a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve, according to Tennis Warehouse. [TBD: Luc's own notes on the shirt.]"
+        },
+        {
+          "q": "What Sinner shirt does Luc wear?",
+          "a": "Luc wears the Nike Men's Winter Jannik Graphic T-Shirt in Sail. This Jannik Sinner Nike shirt has a printed graphic on the front, Dri-FIT sweat-wicking performance and a Swoosh at the left sleeve, according to Tennis Warehouse. [TBD: Luc's own notes on the shirt.]"
+        },
+        {
           "q": "What tennis bag does Luc use?",
           "a": "Luc uses the Wilson RF Tournament Racquet 15 Pack Bag. Tennis Warehouse says this Federer tennis bag was designed, inspired and tested by Roger Federer, with 3 main compartments that hold up to 15 racquets. [TBD: Luc's own notes on the bag, for anyone comparing a Wilson RF Tournament bag review or looking for a Federer tennis bag.]"
         },
         {
           "q": "What is in Luc Oskwarek's tennis bag?",
-          "a": "ASICS Gel-Resolution X tennis shoes, a Tecnifibre T-Fight 305S racquet, Wilson US Open tennis balls, an Australian Open water bottle, a Wilson RF Tournament Racquet 15 Pack Bag, Alcaraz and Sinner shirts, Nike tennis apparel, and tennis string [Model TBD]. Models still marked TBD are being confirmed."
+          "a": "ASICS Gel-Resolution X tennis shoes, a Tecnifibre T-Fight 305S racquet, Wilson US Open tennis balls, an Australian Open water bottle, a Wilson RF Tournament Racquet 15 Pack Bag, a Nike Winter Carlos Graphic T-Shirt, a Nike Winter Jannik Graphic T-Shirt, Nike tennis apparel, and tennis string [Model TBD]. Models still marked TBD are being confirmed."
         }
       ],
       "link_text": "See Luc's tennis bag"

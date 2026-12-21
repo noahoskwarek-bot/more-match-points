@@ -846,7 +846,7 @@ def referral_callout():
 
 SITEMAP_DEFAULT_LASTMOD = '2026-10-24'
 LASTMOD = {'': '2026-12-12', 'about/': '2026-12-15', 'faq/': '2026-12-12', 'tennis-lessons/': '2026-12-12',
-           'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12', 'charleston/': '2026-12-12', 'lucs-tennis-bag/': '2026-12-15'}
+           'high-school-prep/': '2026-12-12', 'ct-tennis-courts/': '2026-12-12', 'charleston/': '2026-12-21', 'lucs-tennis-bag/': '2026-12-15'}
 
 
 def sitemap_paths():
@@ -941,6 +941,7 @@ def clients_page():
 
 CH = S['charleston']
 CH_PRICE = f'${CH["price"]}'
+CH_REG = f'${CH["regular_price"]}'
 CH_CAL = 'https://cal.com/' + CH['cal_link']
 
 
@@ -998,37 +999,40 @@ def charleston_page():
     """Visiting private lessons in Mount Pleasant / Charleston, SC. Indexable, in the sitemap, footer link only."""
     path = 'charleston/'
     items = [('Home', ''), ('Mount Pleasant & Charleston, SC', path)]
-    sc_offer = {'@type': 'Offer', 'name': '1-on-1 private tennis lesson (60 minutes), Mount Pleasant & Charleston, SC',
+    sc_offer = {'@type': 'Offer', 'name': '60-minute 4.0\u20134.5 hitting & drill session, Mount Pleasant & Charleston, SC',
+                'description': f'Special holiday rate {CH_PRICE}/hr (regularly {CH_REG}/hr), Dec 27\u201331, 2026.',
                 'price': str(CH['price']), 'priceCurrency': 'USD', 'url': BASE_URL + '/' + path + '#book',
                 'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': str(CH['price']), 'priceCurrency': 'USD',
                                        'unitCode': 'HUR', 'unitText': 'hour',
                                        'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'HUR'}}}
     svc = {'@type': 'Service', '@id': BASE_URL + '/' + path + '#service',
-           'name': 'Private tennis lessons in Mount Pleasant & Charleston, SC', 'serviceType': 'Private tennis lessons',
+           'name': 'Tennis hitting & drill sessions in Mount Pleasant & Charleston, SC', 'serviceType': 'Tennis hitting and drill sessions',
            'provider': {'@id': BIZ_ID},
            'areaServed': [sc_city('Mount Pleasant'), sc_city('Daniel Island'), sc_city('Charleston')],
            'offers': sc_offer, 'url': BASE_URL + '/' + path}
     h1 = '<span class="ln">Private tennis lessons in</span> <span class="ln hi">Mount Pleasant &amp; Charleston, SC</span>'
     lede = (f'PTR-Certified Coach {S["coach"]} (USTA Safe Play Approved) is visiting from Connecticut for limited '
-            'holiday-break sessions, Dec 27\u201331, 2026.')
+            f'holiday-break 4.0\u20134.5 hitting & drill sessions, Dec 27\u201331, 2026. Special holiday rate: {CH_PRICE}/hr (regularly {CH_REG}/hr).')
     buttons = (f'<a class="btn optic" href="#book">Book a session {ARROW}</a>'
                f'<a class="btn line" href="#waitlist">Notify me about the next trip</a>')
     details = ''.join(f'<li>{TICK}<span>{x}</span></li>' for x in [
-        f'<strong>{e(CH_PRICE)}/hr</strong>: 60-minute private lessons',
+        f'<strong>Special holiday rate: {e(CH_PRICE)}/hr</strong> (regularly {e(CH_REG)}/hr): 60-minute 4.0\u20134.5 hitting &amp; drill sessions',
+        '<strong>Session focus:</strong> live-ball pace, consistency drills, point construction and match-intensity reps',
         'Happy to travel to your neighborhood or HOA court in Mount Pleasant, Daniel Island and Charleston',
-        'Also available for <strong>2\u20134 player small-group hitting sessions</strong> on request'])
+        'Private lessons in Mount Pleasant, Daniel Island and Charleston, plus <strong>2\u20134 player small-group hitting sessions</strong> on request'])
     card = f'''<aside class="price-card mini" aria-label="Visiting lesson price">
-<p class="pc-tag">Visiting private lesson</p>
+<p class="pc-tag">Special holiday rate</p>
 <p class="amount"><span class="cur">$</span>{e(CH['price'])}</p>
-<p class="per">per 60-minute lesson</p>
-<ul class="pc-list"><li>{TICK}1-on-1 private lessons</li><li>{TICK}Holiday break: Dec 27\u201331, 2026</li><li>{TICK}Small-group hitting sessions on request</li></ul>
+<p class="per">per 60-minute session</p>
+<p class="per">Regularly {e(CH_REG)}/hr</p>
+<ul class="pc-list"><li>{TICK}4.0\u20134.5 hitting &amp; drill sessions</li><li>{TICK}Holiday break: Dec 27\u201331, 2026</li><li>{TICK}Small-group hitting sessions on request</li></ul>
 <a class="btn optic block" href="#book">Book a session {ARROW}</a>
 </aside>'''
     body = f'''<main id="main">
 {page_hero('Visiting from Connecticut · Holiday break 2026', h1, lede, items, buttons)}
 <section class="light town-sec" id="details" aria-labelledby="details-title"><div class="wrap town-grid">
-<div class="prose reveal"><h2 class="h2s" id="details-title">Holiday-break lessons in the Lowcountry.</h2>
-<p>{e(S['coach'])}, a PTR-Certified tennis coach based in Connecticut, is in the Mount Pleasant and Charleston area from Dec 26, 2026 to Jan 1, 2027, with lesson slots open Dec 27\u201331, 2026. Each private lesson is a full 60 minutes, 1-on-1, built around your level, from first-time players to competitive juniors and adults.</p>
+<div class="prose reveal"><h2 class="h2s" id="details-title">Holiday-break hitting &amp; drills in the Lowcountry.</h2>
+<p>{e(S['coach'])}, a PTR-Certified tennis coach based in Connecticut, is in the Mount Pleasant and Charleston area from Dec 26, 2026 to Jan 1, 2027, with session slots open Dec 27\u201331, 2026. This holiday break, Lucas is running 60-minute <strong>4.0\u20134.5 hitting &amp; drill sessions</strong>: live-ball pace, consistency drills, point construction and match-intensity reps. Private lessons in Mount Pleasant, Daniel Island and Charleston are still available. <strong>Special holiday rate: {e(CH_PRICE)}/hr</strong> (regularly {e(CH_REG)}/hr).</p>
 <ul class="sc-details">{details}</ul>
 <div class="sc-trust">{usta_badge()}</div>
 <div class="note"><h3>Trip dates</h3><ul><li>In town: Dec 26, 2026 \u2013 Jan 1, 2027</li><li>Booking slots open: Dec 27\u201331, 2026</li></ul><p>Pick a time on the booking calendar below. Missed this window? Join the waitlist to hear first about the next SC trip.</p></div></div>
@@ -1036,7 +1040,7 @@ def charleston_page():
 </div></section>
 <section class="book sc-book" id="book" aria-labelledby="sc-book-title"><div class="wrap">
 <div class="sec-head"><p class="kicker">Book</p><h2 id="sc-book-title">Book your SC session.</h2>
-<p class="body">Choose an open time between Dec 27 and Dec 31, 2026. {e(CH_PRICE)}/hr for 60-minute private lessons. Mention your neighborhood or HOA court, or ask about a 2\u20134 player small-group hitting session, in the booking notes.</p></div>
+<p class="body">Choose an open time between Dec 27 and Dec 31, 2026. Special holiday rate: {e(CH_PRICE)}/hr (regularly {e(CH_REG)}/hr) for 60-minute 4.0\u20134.5 hitting &amp; drill sessions. Mention your neighborhood or HOA court, whether you want a private lesson, or ask about a 2\u20134 player small-group hitting session, in the booking notes.</p></div>
 <div class="cal-inline" id="cal-inline" aria-label="Charleston booking calendar"></div>
 <p class="clients-fallback">Prefer a full page, or having trouble with the calendar? <a href="{CH_CAL}" target="_blank" rel="noopener">Open the Charleston booking page on Cal.com</a></p>
 <p class="more"><a class="btn optic" href="{CH_CAL}" target="_blank" rel="noopener">Book on Cal.com {ARROW}<span class="sr"> (opens in a new tab)</span></a></p>

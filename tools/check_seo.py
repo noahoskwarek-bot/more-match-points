@@ -108,7 +108,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
     if rel != '': need |= {'BreadcrumbList'}
     if rel == 'about/': need |= {'ProfilePage', 'EducationalOccupationalCredential'}
     prices = set(re.findall(r'"price": "([^"]+)"', h))
-    # /charleston/ lists the SC visiting price ($65) on its Service offer; the site-wide business offer stays at the CT price.
+    # /charleston/ lists the SC visiting price ($55) on its Service offer; the site-wide business offer stays at the CT price.
     want = {str(S['price']), str(S['charleston']['price'])} if rel == 'charleston/' else {str(S['price'])}
     if prices != want: errors.append(f'{rel}: schema prices {prices} != {sorted(want)}')
     if not re.search(r'<a class="dd-link" href="/tennis-lessons/"', h) or not re.search(r'<a class="dd-link" href="/about/"', h):
@@ -142,7 +142,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
             if fld not in form: errors.append(f'{rel}: waitlist form missing {fld}')
         if S['usta']['url'] not in h: errors.append(f'{rel}: USTA coach profile link missing')
         lm = re.search(r'<loc>' + re.escape(url) + r'</loc><lastmod>([^<]+)</lastmod>', open(os.path.join(ROOT, 'sitemap.xml')).read())
-        if not lm or lm.group(1) != '2026-12-12': errors.append(f'{rel}: sitemap lastmod {lm and lm.group(1)} != 2026-12-12')
+        if not lm or lm.group(1) != '2026-12-21': errors.append(f'{rel}: sitemap lastmod {lm and lm.group(1)} != 2026-12-21')
         if 'href="/charleston/"' not in open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(): errors.append('home: footer link to /charleston/ missing')
     if rel.startswith('tennis-lessons/') and rel != 'tennis-lessons/': need |= {'Service'}
     miss = need - set(types)

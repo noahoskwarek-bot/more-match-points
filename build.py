@@ -235,6 +235,7 @@ def foot(sticky=True, sticky_href=None, sticky_label='Request a lesson'):
 <p class="foot-links"><a href="{u('mmp-program/')}">MMP Program</a><a href="{u('about/')}">About Lucas</a><a href="{u(LB_PATH)}">Luc’s Bag</a><a href="{u('faq/')}">FAQ</a><a href="{u('tennis-lessons/')}">All locations</a><a href="{u('high-school-prep/')}">High School Prep</a><a href="{u('ct-tennis-courts/')}">Public Courts Guide</a><a href="{u('charleston/')}">Charleston, SC Visits</a><a href="{u('clients/')}">🔒 Client Booking</a></p>
 <p><a class="foot-cta" href="{u()}#request">Request a lesson {ARROW}</a></p>
 <p class="fine">© {year} {e(S['name'])}</p>
+<p class="fine site-credit">Website designed by <a href="https://noahsarcmedia.com" target="_blank" rel="noopener">Noah's Arc Media</a></p>
 </div></footer>
 {bar}<script data-goatcounter="https://morematchpoints.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>{read('src/site.js')}</script>
